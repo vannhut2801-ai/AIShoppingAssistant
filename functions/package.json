@@ -1,6 +1,6 @@
 {
   "name": "functions",
-  "description": "Cloud Functions for AIShoppingAssistant - Payment signatures (MoMo/ZaloPay)",
+  "description": "Cloud Functions for AIShoppingAssistant - Payment signatures (ZaloPay)",
   "version": "1.0.0",
   "main": "index.js",
   "engines": {

@@ -34,14 +34,6 @@ class PaymentViewModel @Inject constructor(
             _uiState.value = PaymentUiState.Loading
             val description = "Thanh toán đơn hàng $orderId"
             when (method) {
-                "MoMo" -> paymentRepository.createMoMoPayment(amount, orderId, description)
-                    .onSuccess { result ->
-                        _uiState.value = PaymentUiState.WebView(result.payUrl, "payment-result")
-                    }
-                    .onFailure { e ->
-                        _uiState.value = PaymentUiState.Error(e.message ?: "Lỗi tạo thanh toán MoMo")
-                    }
-
                 "ZaloPay" -> paymentRepository.createZaloPayOrder(amount, orderId, description)
                     .onSuccess { result ->
                         _uiState.value = PaymentUiState.WebView(result.orderUrl, "payment-result")

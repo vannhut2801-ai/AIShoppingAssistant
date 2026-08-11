@@ -33,11 +33,12 @@ android {
 
         buildConfigField("String", "GEMINI_API_KEY", "\"${secretKey("GEMINI_API_KEY")}\"")
         buildConfigField("String", "GOOGLE_MAPS_API_KEY", "\"${secretKey("GOOGLE_MAPS_API_KEY")}\"")
-        // Payment integration (P0.2): Cloud Functions base URL + MoMo/ZaloPay placeholders.
+        // Payment integration (P0.2): ZaloPay gateway only.
         // Keys/signatures are ONLY generated in Cloud Functions, never in the app.
         buildConfigField("String", "CLOUD_FUNCTIONS_BASE_URL", "\"https://us-central1-ai-shopping-assistant-1bde2.cloudfunctions.net\"")
-        buildConfigField("String", "MOMO_SCHEME", "\"momob7c35e6b00000000000000000000\"")
-        buildConfigField("String", "ZALOPAY_APP_ID", "\"YOUR_APP_ID\"")
+        buildConfigField("String", "ZALOPAY_APP_ID", "\"2553\"")
+        buildConfigField("String", "ZALOPAY_KEY1", "\"${secretKey("ZALOPAY_KEY1")}\"")
+        buildConfigField("String", "ZALOPAY_KEY2", "\"${secretKey("ZALOPAY_KEY2")}\"")
 
         manifestPlaceholders["GOOGLE_MAPS_API_KEY"] = secretKey("GOOGLE_MAPS_API_KEY")
     }

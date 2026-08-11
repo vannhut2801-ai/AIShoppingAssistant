@@ -957,7 +957,6 @@ private fun PaymentMethodSection(
 
     val paymentOptions = listOf(
         Triple(PaymentMethod.COD, Icons.Filled.Payments, context.getString(R.string.checkout_cod)),
-        Triple(PaymentMethod.MOMO, Icons.Filled.AccountBalanceWallet, context.getString(R.string.checkout_momo)),
         Triple(PaymentMethod.ZALOPAY, Icons.Filled.QrCode, context.getString(R.string.checkout_zalopay)),
         Triple(PaymentMethod.CARD, Icons.Filled.CreditCard, context.getString(R.string.checkout_credit_card))
     )

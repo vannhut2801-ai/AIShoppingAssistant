@@ -27,7 +27,7 @@ import androidx.compose.ui.res.stringResource
 
 data class PaymentMethod(
     val id: String = "",
-    val type: String = "",  // "COD", "CreditCard", "Momo", "ZaloPay"
+    val type: String = "",  // "COD", "CreditCard", "ZaloPay"
     val cardNumber: String = "",
     val cardHolder: String = "",
     val expiryDate: String = "",
@@ -37,7 +37,6 @@ data class PaymentMethod(
 @Composable
 private fun defaultPaymentMethods() = listOf(
     PaymentMethod(id = "cod", type = "COD", cardNumber = "", cardHolder = stringResource(R.string.payment_cod_desc), expiryDate = "", isDefault = false),
-    PaymentMethod(id = "momo", type = "Momo", cardNumber = "", cardHolder = stringResource(R.string.payment_momo_desc), expiryDate = "", isDefault = false),
     PaymentMethod(id = "zalopay", type = "ZaloPay", cardNumber = "", cardHolder = stringResource(R.string.payment_zalopay_desc), expiryDate = "", isDefault = false)
 )
 
@@ -109,7 +108,7 @@ fun PaymentMethodsScreen(
                         contentPadding = PaddingValues(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        // Default payment methods (COD, Momo, ZaloPay)
+                        // Default payment methods (COD, ZaloPay)
                         item {
                             Text(
                                 stringResource(R.string.str_phương_thức_có_sẵn_44c52b),
@@ -248,7 +247,6 @@ private fun DefaultPaymentCard(method: PaymentMethod) {
         ) {
             val icon = when (method.type) {
                 "COD" -> Icons.Filled.LocalShipping
-                "Momo" -> Icons.Filled.AccountBalanceWallet
                 "ZaloPay" -> Icons.Filled.AccountBalanceWallet
                 else -> Icons.Filled.Payment
             }

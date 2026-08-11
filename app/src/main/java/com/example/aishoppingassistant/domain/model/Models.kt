@@ -151,7 +151,7 @@ enum class ShippingMethod(val label: String, val duration: String, val fee: Doub
     SAME_DAY("Giao hàng hỏa tốc", "Trong ngày", 30000.0)
 }
 
-enum class PaymentMethod { COD, MOMO, ZALOPAY, CARD }
+enum class PaymentMethod { COD, ZALOPAY, CARD }
 
 data class AppliedCoupon(
     val code: String,

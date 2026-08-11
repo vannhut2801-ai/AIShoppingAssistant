@@ -1,6 +1,17 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 86b6d7b0a7e9b6692a2dd23f2b7f716e_8a0ac0bf958411f1b6b5525400287e28
+    ReservedCode1: Wc5+w/rKlUuPqSQKibg4PDRspnhwY/ZhRSSBbi4Psk6rp96LZHUb6mkXZw3/+VzJSyfbnnZ5LfrctVeVGCdRPZsEpOaQyGfM69TpvuapygWEaHK6cTOPBUw1CfuKqp2qTzTyYj8dFeAbykEbzDECqpvU1acTUnfXqhmceY90dIG+ZYXnJLvakh5298g=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 86b6d7b0a7e9b6692a2dd23f2b7f716e_8a0ac0bf958411f1b6b5525400287e28
+    ReservedCode2: Wc5+w/rKlUuPqSQKibg4PDRspnhwY/ZhRSSBbi4Psk6rp96LZHUb6mkXZw3/+VzJSyfbnnZ5LfrctVeVGCdRPZsEpOaQyGfM69TpvuapygWEaHK6cTOPBUw1CfuKqp2qTzTyYj8dFeAbykEbzDECqpvU1acTUnfXqhmceY90dIG+ZYXnJLvakh5298g=
+---
+
 # AIShoppingAssistant
 
-An AI-enhanced Android e-commerce application built with **Kotlin + Jetpack Compose**, featuring a full customer shopping flow, an **Admin dashboard with 12 management tabs**, **real MoMo / ZaloPay payment integration** through Cloud Functions, **Flash Sale** and **Promo Banner** systems backed by Firestore, and **AI-powered product image analysis** via the Gemini API.
+An AI-enhanced Android e-commerce application built with **Kotlin + Jetpack Compose**, featuring a full customer shopping flow, an **Admin dashboard with 12 management tabs**, **real ZaloPay payment integration** through Cloud Functions, **Flash Sale** and **Promo Banner** systems backed by Firestore, and **AI-powered product image analysis** via the Gemini API.
 
 > Package: `com.example.aishoppingassistant` · App label: **AI Shopping** · minSdk 26 / targetSdk 34
 
@@ -14,7 +25,7 @@ An AI-enhanced Android e-commerce application built with **Kotlin + Jetpack Comp
 - [Environment Setup](#environment-setup)
 - [Build & Run](#build--run)
 - [Firestore Collections](#firestore-collections)
-- [Payment Integration (MoMo / ZaloPay)](#payment-integration-momo--zalopay)
+- [Payment Integration (ZaloPay)](#payment-integration-zalopay)
 - [Git Branches](#git-branches)
 
 ---
@@ -28,7 +39,7 @@ An AI-enhanced Android e-commerce application built with **Kotlin + Jetpack Comp
 - **Product detail** — gallery, highlights/features/colors, ratings & reviews, stock info.
 - **Cart** — local Room database (`cart_items`), quantity/variant management, badge count.
 - **Checkout** — shipping address, shipping methods (Standard / Express / Same-day), coupon & voucher discount, payment method selection.
-- **Payments** — **COD**, **MoMo**, **ZaloPay**, CARD; MoMo/ZaloPay open a WebView with a gateway pay URL produced by Cloud Functions (see [Payment Integration](#payment-integration-momo--zalopay)).
+- **Payments** — **COD**, **ZaloPay**, CARD; ZaloPay opens a WebView with a gateway pay URL produced by Cloud Functions (see [Payment Integration](#payment-integration-zalopay)).
 - **Orders** — order list, order detail, status tracking (pending → confirmed → shipping → delivered / cancelled).
 - **Wishlist, Coupons, Purchase History, Notifications** (FCM push via `MessagingService`), **Product Reviews** (with admin reply support).
 - **AI & Scanning**
@@ -71,7 +82,7 @@ An AI-enhanced Android e-commerce application built with **Kotlin + Jetpack Comp
 | AI / ML | Google AI Generative SDK (`gemini-2.0-flash`) · ML Kit Barcode Scanning |
 | Maps | Google Maps SDK 18.2, Location 21.1, Auth 20.7 |
 | Misc | TensorFlow Lite 2.14 & TFLite GPU (declared in `build.gradle.kts`), Glide, SwipeRefreshLayout |
-| Cloud Functions | Node.js `functions/` — MoMo/ZaloPay signing & callbacks |
+| Cloud Functions | Node.js `functions/` — ZaloPay signing & callbacks |
 | Testing | JUnit 4, coroutines-test, MockK, Espresso |
 
 ---
@@ -128,8 +139,8 @@ GOOGLE_MAPS_API_KEY=YOUR_GOOGLE_MAPS_API_KEY
 - Place your Firebase Android config at `app/google-services.json`.
 - Deploy `firestore.rules` and `storage.rules` to your Firebase project.
 
-### 4. Payment credentials (optional, required for live MoMo/ZaloPay)
-See [Payment Integration](#payment-integration-momo--zalopay) for Cloud Functions config keys.
+### 4. Payment credentials (optional, required for live ZaloPay)
+See [Payment Integration](#payment-integration-zalopay) for Cloud Functions config keys.
 
 ---
 
@@ -165,40 +176,40 @@ The debug APK is generated at:
 | `categories` | Category metadata |
 | `chats` | Admin–user chat messages |
 | `settings` | Admin settings / shop info |
-| `payment_callbacks` | MoMo/ZaloPay server-to-server callback logs (written by Cloud Functions) |
+| `payment_callbacks` | ZaloPay server-to-server callback logs (written by Cloud Functions) |
 
 ---
 
-## Payment Integration (MoMo / ZaloPay)
+## Payment Integration (ZaloPay)
 
 Payments are implemented as **WebView-based gateway flows** — secret keys never live in the app.
 
 ### Flow
-1. User picks MoMo/ZaloPay at checkout.
-2. App calls the matching Cloud Function (`momoSign` / `zalopaySign`) via `PaymentRepository` (`OkHttp`, `BuildConfig.CLOUD_FUNCTIONS_BASE_URL`).
-3. Cloud Function builds the signature (HMAC-SHA256) with merchant secrets and returns a `payUrl` / `orderUrl`.
+1. User picks ZaloPay at checkout.
+2. App calls the Cloud Function `zalopaySign` via `PaymentRepository` (`OkHttp`, `BuildConfig.CLOUD_FUNCTIONS_BASE_URL`).
+3. Cloud Function builds the signature (HMAC-SHA256) with merchant secrets and returns an `orderUrl`.
 4. `PaymentProcessingScreen` opens the URL in a `WebView`; completion is detected when the URL contains `payment-result` or `resultCode=0` (or by tapping the "I have paid" fallback button).
 5. The order is placed with `paymentStatus = paid` (COD = `pending`).
 
 ### Cloud Functions (must be deployed)
-The `functions/` folder contains `momoSign`, `momoIpn`, `zalopaySign`, `zalopayCallback`, `zalopayVerify`. Before deploying, configure secrets:
+The `functions/` folder contains `zalopaySign`, `zalopayCallback`, `zalopayVerify`. Before deploying, configure secrets (sandbox merchant AppId `2553`):
 
 ```bash
 cd functions
 npm install
-firebase functions:config:set payment.momo_partner_code="YOUR_PARTNER_CODE"
-firebase functions:config:set payment.momo_access_key="YOUR_ACCESS_KEY"
-firebase functions:config:set payment.momo_secret_key="YOUR_SECRET_KEY"
-firebase functions:config:set payment.zalopay_app_id="YOUR_APP_ID"
-firebase functions:config:set payment.zalopay_key1="YOUR_KEY1"
-firebase functions:config:set payment.zalopay_key2="YOUR_KEY2"
+firebase functions:config:set payment.zalopay_app_id="2553"
+firebase functions:config:set payment.zalopay_key1="<KEY1_FROM_ZALOPAY_DASHBOARD>"
+firebase functions:config:set payment.zalopay_key2="<KEY2_FROM_ZALOPAY_DASHBOARD>"
 firebase deploy --only functions
 ```
 
-### App-side placeholders
+The gateway endpoint used is `https://sandbox.zalopay.com.vn/v001/txn/create`; ZaloPay server-to-server callbacks arrive at `https://us-central1-ai-shopping-assistant-1bde2.cloudfunctions.net/zalopayCallback` and are verified with Key2.
+
+### App-side configuration
 In `app/build.gradle.kts` `defaultConfig`:
 - `CLOUD_FUNCTIONS_BASE_URL` — already points to `https://us-central1-ai-shopping-assistant-1bde2.cloudfunctions.net`.
-- `MOMO_SCHEME` / `ZALOPAY_APP_ID` — replace with real merchant values before release.
+- `ZALOPAY_APP_ID` — set to `"2553"`.
+- `ZALOPAY_KEY1` / `ZALOPAY_KEY2` — read at build time from `local.properties` (git-ignored, never committed to source control).
 
 > ⚠️ **Known requirement**: payments return errors until the Cloud Functions are actually deployed (un-deployed endpoints respond `404`).
 
@@ -216,3 +227,4 @@ In `app/build.gradle.kts` `defaultConfig`:
 ## License
 
 Private/internal project — no license specified.
+*（内容由AI生成，仅供参考）*

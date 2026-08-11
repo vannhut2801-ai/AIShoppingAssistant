@@ -159,7 +159,6 @@
     <string name="checkout_select_payment">Select Payment Method</string>
     <string name="checkout_cod">Cash on Delivery</string>
     <string name="checkout_credit_card">Credit Card</string>
-    <string name="checkout_momo">MoMo</string>
     <string name="checkout_zalopay">ZaloPay</string>
     <string name="checkout_standard_shipping">Standard Shipping</string>
     <string name="checkout_express_shipping">Express Shipping</string>
@@ -270,7 +269,6 @@
     <string name="payment_cvv">CVV</string>
     <string name="payment_save_card">Save Card</string>
     <string name="payment_cod_desc">Cash on Delivery</string>
-    <string name="payment_momo_desc">MoMo Wallet</string>
     <string name="payment_zalopay_desc">ZaloPay Wallet</string>
 
     <!-- Privacy -->
@@ -731,7 +729,6 @@
     <string name="str_và_tuân_thủ_nghĩa_712aeb">Và tuân thủ nghĩa</string>
     <string name="str_vàng_6f33f6">Yellow</string>
     <string name="str_vào_cài_đặt_quyền_0795a9">Go to Settings > Permissions to grant camera access</string>
-    <string name="str_ví_momon_48668c">Ví momon</string>
     <string name="str_ví_zalopaynn_c55cb8">Ví zalopaynn</string>
     <string name="str_vừa_xong_23933c">Just now</string>
     <string name="str_xanh_dương_d1ba5b">Blue</string>

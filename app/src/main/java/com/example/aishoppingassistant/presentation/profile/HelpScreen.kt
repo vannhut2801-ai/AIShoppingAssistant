@@ -50,7 +50,6 @@ private fun faqList() = listOf(
         stringResource(R.string.str_ai_shopping_assistant_hỗ_18515f) +
                 stringResource(R.string.str_thanh_toán_khi_nhận_f52eee) +
                 stringResource(R.string.str_thẻ_tín_dụng_ghi_e7c34c) +
-                stringResource(R.string.str_ví_momon_48668c) +
                 stringResource(R.string.str_ví_zalopaynn_c55cb8) +
                 stringResource(R.string.str_bạn_có_thể_quản_8df619)
     ),

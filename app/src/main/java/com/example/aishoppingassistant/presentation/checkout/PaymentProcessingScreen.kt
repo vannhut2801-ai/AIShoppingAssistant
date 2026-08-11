@@ -195,14 +195,6 @@ private fun PaymentMethodSelector(
             onClick = onSelect
         )
         PaymentOptionCard(
-            icon = Icons.Filled.Payments,
-            title = "MoMo",
-            subtitle = "Ví MoMo - Quét mã / thanh toán nhanh",
-            method = "MoMo",
-            selected = selectedMethod == "MoMo",
-            onClick = onSelect
-        )
-        PaymentOptionCard(
             icon = Icons.Filled.QrCode,
             title = "ZaloPay",
             subtitle = "Ví ZaloPay - Thanh toán qua cổng ZaloPay",

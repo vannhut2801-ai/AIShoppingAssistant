@@ -17,20 +17,12 @@ import javax.inject.Singleton
  * PaymentRepository (P0.2)
  *
  * Giao tiếp với Cloud Functions (giữ key & tạo chữ ký) để tạo thanh toán thật:
- *  - MoMo: Web Payment → Cloud Function trả payUrl, app mở WebView
  *  - ZaloPay: Gateway → Cloud Function tạo đơn, trả orderUrl, app mở WebView
  *
  * KHÔNG bao giờ nhúng secret key vào app — chữ ký chỉ sinh ở Cloud Function.
  */
 @Singleton
 class PaymentRepository @Inject constructor() {
-
-    data class MoMoPaymentResult(
-        val payUrl: String,
-        val requestId: String,
-        val orderId: String,
-        val raw: String
-    )
 
     data class ZaloPayOrderResult(
         val orderUrl: String,
@@ -46,44 +38,6 @@ class PaymentRepository @Inject constructor() {
 
     private val jsonMediaType = "application/json; charset=utf-8".toMediaType()
     private val baseUrl = BuildConfig.CLOUD_FUNCTIONS_BASE_URL
-
-    /**
-     * Tạo giao dịch MoMo (Web Payment).
-     * Cloud Function "momoSign" giữ MOMO_SECRET_KEY, tạo signature & gọi MoMo API,
-     * trả về { payUrl, requestId, orderId }.
-     */
-    suspend fun createMoMoPayment(
-        amount: Long,
-        orderId: String,
-        orderInfo: String,
-        redirectUrl: String = "https://ai-shopping-assistant.web.app/payment-result"
-    ): Result<MoMoPaymentResult> = withContext(Dispatchers.IO) {
-        try {
-            val payload = JSONObject().apply {
-                put("amount", amount)
-                put("orderId", orderId)
-                put("orderInfo", orderInfo)
-                put("redirectUrl", redirectUrl)
-            }
-            val result = callCloudFunction("momoSign", payload)
-            val payUrl = result.optString("payUrl")
-            if (payUrl.isEmpty()) {
-                error("Không nhận được payUrl từ MoMo: ${result.toString()}")
-            }
-            Result.success(
-                MoMoPaymentResult(
-                    payUrl = payUrl,
-                    requestId = result.optString("requestId", orderId),
-                    orderId = orderId,
-                    raw = result.toString()
-                )
-            )
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
 
     /**
      * Tạo đơn hàng ZaloPay Gateway.

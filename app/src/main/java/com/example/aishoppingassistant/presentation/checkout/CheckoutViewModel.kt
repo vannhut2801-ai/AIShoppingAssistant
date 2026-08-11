@@ -311,7 +311,6 @@ class CheckoutViewModel @Inject constructor(
             val fullAddress = "${address.street}, ${address.district}, ${address.city}"
             val paymentLabel = when (_selectedPaymentMethod.value) {
                 PaymentMethod.COD -> "COD"
-                PaymentMethod.MOMO -> "MoMo"
                 PaymentMethod.ZALOPAY -> "ZaloPay"
                 PaymentMethod.CARD -> "Credit Card"
             }
@@ -368,7 +367,7 @@ class CheckoutViewModel @Inject constructor(
                 )
             }
 
-            // COD -> pending; online wallets (MoMo/ZaloPay) -> paid (đã thanh toán qua gateway)
+            // COD -> pending; online wallet (ZaloPay) -> paid (đã thanh toán qua gateway)
             val paymentStatus = if (method == "COD") "pending" else "paid"
 
             orderRepository.createOrder(userId, orderItems, address, method, paymentStatus, orderId)

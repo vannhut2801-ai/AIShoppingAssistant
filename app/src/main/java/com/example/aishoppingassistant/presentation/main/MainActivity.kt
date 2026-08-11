@@ -735,7 +735,7 @@ fun MainScreen(
                 showCart = true
             },
             onStartPayment = { method ->
-                // MoMo / ZaloPay -> mở màn hình chọn & thực hiện thanh toán thật
+                // ZaloPay -> mở màn hình chọn & thực hiện thanh toán thật
                 paymentViewModel.reset()
                 showCheckout = false
                 showPaymentProcessing = true
@@ -743,7 +743,7 @@ fun MainScreen(
         )
     }
 
-    // Payment processing overlay (real payment: COD / MoMo / ZaloPay)
+    // Payment processing overlay (real payment: COD / ZaloPay)
     if (showPaymentProcessing) {
         val checkoutViewModel: CheckoutViewModel = hiltViewModel()
         val checkoutTotal by checkoutViewModel.total.collectAsState()
