@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -42,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aishoppingassistant.ui.theme.*
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 
 // ─── Theme colors extracted from design ─────────────────────────────
@@ -54,10 +56,6 @@ private val FieldBorder = Color(0xFFE5E7EB)
 private val FieldBg = Color(0xFFF9FAFB)
 private val CardWhite = Color(0xFFFFFFFF)
 private val DividerGray = Color(0xFFE5E7EB)
-private val GoogleBlue = Color(0xFF4285F4)
-private val GoogleRed = Color(0xFFEA4335)
-private val GoogleYellow = Color(0xFFFBBC05)
-private val GoogleGreen = Color(0xFF34A853)
 
 @Composable
 fun AuthScreen(
@@ -391,12 +389,12 @@ fun AuthScreen(
                     ) {
                         // Google "G" logo
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = "G",
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = GoogleBlue,
-                                modifier = Modifier.padding(end = 8.dp)
+                            Image(
+                                painter = painterResource(R.drawable.ic_google),
+                                contentDescription = null,
+                                modifier = Modifier
+                                    .size(24.dp)
+                                    .padding(end = 8.dp)
                             )
                             Text(
                                 text = "Google",
