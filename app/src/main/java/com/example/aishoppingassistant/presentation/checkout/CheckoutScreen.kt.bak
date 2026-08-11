@@ -1,0 +1,687 @@
+package com.example.aishoppingassistant.presentation.checkout
+
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.aishoppingassistant.R
+import com.example.aishoppingassistant.ui.theme.*
+
+// ────────── Local Colors ──────────
+private val LightPurpleBg = Color(0xFFF0F0FF)
+private val LightOrangeBg = Color(0xFFFFF3E0)
+private val Orange700 = Color(0xFFE67E22)
+private val GrayDisabled = Color(0xFFBDBDBD)
+private val GrayBorder = Color(0xFFE0E0E0)
+private val GraySeparator = Color(0xFFEEEEEE)
+private val GrayLight = Color(0xFF9E9E9E)
+private val GrayMedium = Color(0xFF757575)
+private val GrayDark = Color(0xFF424242)
+private val TextPrimary = Color(0xFF212121)
+private val FreeGreen = Color(0xFF2ECC71)
+private val WhiteBg = Color(0xFFFFFFFF)
+
+// ────────── VND Currency Formatter ──────────
+private fun formatCurrency(amount: Double): String {
+    val integerPart = amount.toLong()
+    val thousands = String.format("%,d", integerPart).replace(',', '.')
+    return "${thousands}đ"
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CheckoutScreen(
+    viewModel: CheckoutViewModel = hiltViewModel(),
+    onPlaceOrder: () -> Unit = {},
+    onBack: () -> Unit = {},
+    onEditCart: () -> Unit = {},
+    onChangeAddress: () -> Unit = {}
+) {
+    val cartItems by viewModel.cartItems.collectAsState()
+    val cartTotal by viewModel.cartTotal.collectAsState()
+    val shippingFee by viewModel.shippingFee.collectAsState()
+    val discountAmount by viewModel.discountAmount.collectAsState()
+    val total by viewModel.total.collectAsState()
+    val selectedShippingMethod by viewModel.selectedShippingMethod.collectAsState()
+    val shippingMethods = viewModel.shippingMethods
+    val appliedCouponCode by viewModel.appliedCouponCode.collectAsState()
+    val couponMessage by viewModel.couponMessage.collectAsState()
+
+    var couponCodeInput by remember { mutableStateOf("") }
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(couponMessage) {
+        couponMessage?.let { msg ->
+            snackbarHostState.showSnackbar(msg)
+            viewModel.clearCouponMessage()
+        }
+    }
+
+    Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = stringResource(R.string.checkout_title),
+                        fontWeight = FontWeight.Bold,
+                        color = TextPrimary
+                    )
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = WhiteBg),
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            Icons.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.common_back),
+                            tint = TextPrimary
+                        )
+                    }
+                }
+            )
+        }
+    ) { paddingValues ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(WhiteBg)
+                .padding(paddingValues)
+                .padding(horizontal = 20.dp),
+            contentPadding = PaddingValues(vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Section 1: Delivery Option
+            item {
+                DeliverySection(
+                    shippingMethods = shippingMethods,
+                    selectedMethod = selectedShippingMethod,
+                    onMethodSelected = { viewModel.selectShippingMethod(it) }
+                )
+            }
+
+            // Section 2: Order Items
+            item {
+                OrderItemsSection(
+                    cartItems = cartItems,
+                    onEditCart = onEditCart
+                )
+            }
+
+            // Section 3: Discount Code
+            item {
+                DiscountSection(
+                    couponCode = couponCodeInput,
+                    appliedCouponCode = appliedCouponCode,
+                    onCouponCodeChange = { couponCodeInput = it },
+                    onApplyCoupon = {
+                        if (couponCodeInput.isNotBlank()) {
+                            viewModel.applyCoupon(couponCodeInput)
+                            couponCodeInput = ""
+                        }
+                    },
+                    onClearCoupon = { viewModel.clearCoupon() }
+                )
+            }
+
+            // Section 4: Order Summary
+            item {
+                OrderSummarySection(
+                    cartTotal = cartTotal,
+                    cartItemCount = cartItems.size,
+                    shippingFee = shippingFee,
+                    discountAmount = discountAmount,
+                    total = total
+                )
+            }
+
+            // Section 5: Checkout Button
+            item {
+                CheckoutButton(
+                    onPlaceOrder = {
+                        val addr = viewModel.selectedAddress.value
+                        val addrStr = if (addr != null) "${addr.address}\n${addr.name} - ${addr.phone}" else ""
+                        viewModel.placeOrderWithData(cartItems, addrStr, viewModel.paymentMethod.value)
+                        onPlaceOrder()
+                    }
+                )
+            }
+
+            item { Spacer(modifier = Modifier.height(16.dp)) }
+        }
+    }
+}
+
+// ────────── Section 1: Delivery Option ──────────
+@Composable
+private fun DeliverySection(
+    shippingMethods: List<ShippingMethod>,
+    selectedMethod: ShippingMethod?,
+    onMethodSelected: (ShippingMethod) -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = WhiteBg,
+        shadowElevation = 2.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            // Header with badges
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.checkout_delivery_option),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    BadgeChip(
+                        text = "GrabExpress",
+                        bgColor = LightPurpleBg,
+                        textColor = Purple700
+                    )
+                    BadgeChip(
+                        text = stringResource(R.string.str_giao_hàng_nhanh_8c0cdc),
+                        bgColor = LightOrangeBg,
+                        textColor = Orange700
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Shipping method cards
+            shippingMethods.forEach { method ->
+                ShippingOptionCard(
+                    method = method,
+                    isSelected = selectedMethod?.id == method.id,
+                    onClick = { onMethodSelected(method) }
+                )
+                if (method != shippingMethods.last()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BadgeChip(text: String, bgColor: Color, textColor: Color) {
+    Surface(
+        shape = RoundedCornerShape(4.dp),
+        color = bgColor
+    ) {
+        Text(
+            text = text,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = textColor
+        )
+    }
+}
+
+@Composable
+private fun ShippingOptionCard(
+    method: ShippingMethod,
+    isSelected: Boolean,
+    onClick: () -> Unit
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(8.dp),
+        color = if (isSelected) Purple700.copy(alpha = 0.04f) else Color(0xFFFAFAFA),
+        border = if (isSelected) BorderStroke(1.5.dp, Purple700)
+        else BorderStroke(0.5.dp, GrayBorder),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            RadioButton(
+                selected = isSelected,
+                onClick = onClick,
+                colors = RadioButtonDefaults.colors(
+                    selectedColor = Purple700,
+                    unselectedColor = GrayDisabled
+                ),
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = method.name,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+                Text(
+                    text = method.time,
+                    fontSize = 12.sp,
+                    color = GrayLight
+                )
+            }
+            Text(
+                text = if (method.price == 0.0) stringResource(R.string.str_miễn_phí_a3ca98)
+                else "\$${String.format("%.2f", method.price)}",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextPrimary
+            )
+        }
+    }
+}
+
+// ────────── Section 2: Order Items ──────────
+@Composable
+private fun OrderItemsSection(
+    cartItems: List<com.example.aishoppingassistant.domain.model.CartItem>,
+    onEditCart: () -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = WhiteBg,
+        shadowElevation = 2.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            // Header row
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        Icons.Outlined.ShoppingCart,
+                        contentDescription = null,
+                        tint = Purple700,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "${stringResource(R.string.checkout_order_items)} (${cartItems.size})",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextPrimary
+                    )
+                }
+                TextButton(onClick = onEditCart) {
+                    Text(
+                        text = stringResource(R.string.checkout_edit_cart),
+                        color = Purple700,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Item rows
+            cartItems.forEachIndexed { index, item ->
+                OrderItemRow(item = item)
+                if (index != cartItems.lastIndex) {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 10.dp),
+                        color = GraySeparator,
+                        thickness = 0.5.dp
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OrderItemRow(item: com.example.aishoppingassistant.domain.model.CartItem) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        // Product image placeholder (60x60, rounded 8dp)
+        Surface(
+            shape = RoundedCornerShape(8.dp),
+            color = Color(0xFFF0F0F0),
+            modifier = Modifier.size(60.dp)
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    Icons.Outlined.Image,
+                    contentDescription = null,
+                    tint = GrayDisabled,
+                    modifier = Modifier.size(28.dp)
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.width(12.dp))
+
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = item.name,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextPrimary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "x${item.quantity}",
+                fontSize = 12.sp,
+                color = GrayMedium
+            )
+        }
+
+        Text(
+            text = formatCurrency(item.price * item.quantity),
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = TextPrimary,
+            textAlign = TextAlign.End
+        )
+    }
+}
+
+// ────────── Section 3: Discount Code ──────────
+@Composable
+private fun DiscountSection(
+    couponCode: String,
+    appliedCouponCode: String?,
+    onCouponCodeChange: (String) -> Unit,
+    onApplyCoupon: () -> Unit,
+    onClearCoupon: () -> Unit
+) {
+    var isFocused by remember { mutableStateOf(false) }
+
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = WhiteBg,
+        shadowElevation = 2.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            // Header
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Outlined.LocalOffer,
+                    contentDescription = null,
+                    tint = Purple700,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = stringResource(R.string.coupon_title),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            if (appliedCouponCode != null) {
+                // Applied coupon state
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            color = FreeGreen.copy(alpha = 0.08f),
+                            shape = RoundedCornerShape(8.dp)
+                        )
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        Icons.Filled.CheckCircle,
+                        contentDescription = null,
+                        tint = FreeGreen,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "${stringResource(R.string.str_đã_áp_dụng_9b190a)}: $appliedCouponCode",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = FreeGreen,
+                        modifier = Modifier.weight(1f)
+                    )
+                    IconButton(
+                        onClick = onClearCoupon,
+                        modifier = Modifier.size(28.dp)
+                    ) {
+                        Icon(
+                            Icons.Filled.Close,
+                            contentDescription = stringResource(R.string.str_xoá_d97032),
+                            tint = FreeGreen,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
+            } else {
+                // Input + Apply button
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    OutlinedTextField(
+                        value = couponCode,
+                        onValueChange = onCouponCodeChange,
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp),
+                        placeholder = {
+                            Text(
+                                text = stringResource(R.string.coupon_enter_code),
+                                fontSize = 13.sp,
+                                color = GrayLight
+                            )
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(8.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = Purple700,
+                            unfocusedBorderColor = GrayBorder,
+                            focusedContainerColor = WhiteBg,
+                            unfocusedContainerColor = WhiteBg,
+                            cursorColor = Purple700
+                        ),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        textStyle = LocalTextStyle.current.copy(
+                            fontSize = 14.sp,
+                            color = TextPrimary
+                        )
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Button(
+                        onClick = onApplyCoupon,
+                        enabled = couponCode.isNotBlank(),
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Purple700,
+                            disabledContainerColor = GrayDisabled,
+                            contentColor = Color.White,
+                            disabledContentColor = Color.White
+                        ),
+                        modifier = Modifier.height(48.dp),
+                        contentPadding = PaddingValues(horizontal = 20.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.coupon_apply),
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ────────── Section 4: Order Summary ──────────
+@Composable
+private fun OrderSummarySection(
+    cartTotal: Double,
+    cartItemCount: Int,
+    shippingFee: Double,
+    discountAmount: Double,
+    total: Double
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = WhiteBg,
+        shadowElevation = 2.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            // Header
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Outlined.Assignment,
+                    contentDescription = null,
+                    tint = Purple700,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = stringResource(R.string.checkout_order_summary),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Subtotal
+            SummaryRow(
+                label = "${stringResource(R.string.checkout_subtotal)} (${cartItemCount} items)",
+                value = formatCurrency(cartTotal)
+            )
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 10.dp),
+                color = GraySeparator,
+                thickness = 0.5.dp
+            )
+
+            // Shipping Fee
+            SummaryRow(
+                label = stringResource(R.string.checkout_shipping_fee),
+                value = if (shippingFee == 0.0) stringResource(R.string.str_miễn_phí_a3ca98)
+                else formatCurrency(shippingFee),
+                valueColor = if (shippingFee == 0.0) FreeGreen else null
+            )
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 10.dp),
+                color = GraySeparator,
+                thickness = 0.5.dp
+            )
+
+            // Discount Code
+            SummaryRow(
+                label = stringResource(R.string.coupon_discount),
+                value = if (discountAmount > 0.0) "-${formatCurrency(discountAmount)}" else "-0đ",
+                valueColor = Purple700
+            )
+
+            // Total separator (thicker)
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 14.dp),
+                color = GrayBorder,
+                thickness = 1.dp
+            )
+
+            // Total
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.str_total),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+                Text(
+                    text = formatCurrency(total),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Purple700
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SummaryRow(
+    label: String,
+    value: String,
+    valueColor: Color? = null
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = label,
+            fontSize = 14.sp,
+            color = GrayDark
+        )
+        Text(
+            text = value,
+            fontSize = 14.sp,
+            color = valueColor ?: TextPrimary
+        )
+    }
+}
+
+// ────────── Section 5: Checkout Button ──────────
+@Composable
+private fun CheckoutButton(onPlaceOrder: () -> Unit) {
+    Button(
+        onClick = onPlaceOrder,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(56.dp),
+        shape = RoundedCornerShape(12.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = Purple700),
+        elevation = ButtonDefaults.buttonElevation(
+            defaultElevation = 8.dp,
+            pressedElevation = 4.dp
+        )
+    ) {
+        Text(
+            text = "${stringResource(R.string.checkout_continue_payment)} →",
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.White
+        )
+    }
+}

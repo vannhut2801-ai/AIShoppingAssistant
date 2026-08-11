@@ -1,0 +1,1209 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">AI Shopping Assistant</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Bottom Nav Menu (legacy XML) -->
+    <string name="tab_home">Home</string>
+    <string name="tab_search">Search</string>
+    <string name="tab_cart">Cart</string>
+    <string name="tab_orders">Orders</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- Auth -->
+    <string name="auth_welcome_back">Welcome Back!</string>
+    <string name="auth_create_account">Create Account</string>
+    <string name="auth_subtitle">to AI Shopping Assistant</string>
+    <string name="auth_login_subtitle">Sign in to continue and get the best\nshopping experience with AI.</string>
+    <string name="auth_register_subtitle">Create your account and enjoy\npersonalized AI shopping.</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_confirm_password">Confirm Password</string>
+    <string name="auth_name">Full Name</string>
+    <string name="auth_login">Login</string>
+    <string name="auth_register">Register</string>
+    <string name="auth_forgot_password">Forgot Password?</string>
+    <string name="auth_or">OR</string>
+    <string name="auth_google_sign_in">Sign in with Google</string>
+    <string name="auth_no_account">Don\'t have an account?</string>
+    <string name="auth_have_account">Already have an account?</string>
+    <string name="auth_sign_up">Sign Up</string>
+    <string name="auth_sign_in">Sign In</string>
+    <string name="auth_reset_password">Reset Password</string>
+    <string name="auth_send_reset_link">Send Reset Link</string>
+    <string name="auth_reset_password_desc">Enter your email address and we\'ll send you a link to reset your password.</string>
+    <string name="auth_error_empty_fields">Please enter your email and password</string>
+    <string name="auth_error_empty_all_fields">Please fill in all fields</string>
+    <string name="auth_error_password_short">Password must be at least 6 characters</string>
+    <string name="auth_error_login_failed">Login failed</string>
+    <string name="auth_error_register_failed">Registration failed</string>
+    <string name="auth_error_reset_failed">Unable to send reset email</string>
+    <string name="auth_error_google_failed">Google sign-in failed</string>
+    <string name="auth_error_google_config">Configuration error: Check SHA-1 fingerprint and package name in Firebase Console.</string>
+    <string name="auth_error_network">Network error: Please check your internet connection.</string>
+    <string name="auth_error_google_cancelled">Google sign-in was cancelled</string>
+
+    <!-- Home -->
+    <string name="home_greeting_morning">Good Morning</string>
+    <string name="home_greeting_afternoon">Good Afternoon</string>
+    <string name="home_greeting_evening">Good Evening</string>
+    <string name="home_search_hint">What are you looking for?</string>
+    <string name="home_categories">Categories</string>
+    <string name="home_featured">Featured Products</string>
+    <string name="home_recommended">Recommended For You</string>
+    <string name="home_hot_deals">Hot Deals</string>
+    <string name="home_view_all">View All</string>
+    <string name="home_add_to_cart">Add to cart</string>
+    <string name="home_scan">Scan</string>
+    <string name="home_ai_chat">AI Chat</string>
+    <string name="home_deals">Deals</string>
+    <string name="home_stores">Stores</string>
+    <string name="home_notifications">Notifications</string>
+    <string name="home_subtitle">AI Shopping Assistant</string>
+    <string name="home_hi_user">Hi, %s!</string>
+    <string name="home_summer_sale">Summer Sale</string>
+    <string name="home_up_to_50_off">Up to 50% OFF</string>
+    <string name="home_shop_now">Shop now</string>
+    <string name="home_featured_for_you">Featured for you</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_no_products">No products available</string>
+    <string name="home_new_badge">New</string>
+    <string name="home_close">Close</string>
+    <string name="home_ai_search_desc">AI Search</string>
+    <string name="home_ai_icon_desc">AI</string>
+    <string name="home_favorite">Favorite</string>
+    <string name="home_notif_welcome">Welcome to AI Shopping Assistant!</string>
+    <string name="home_notif_order_shipped">Your order #1234 has been shipped</string>
+    <string name="home_notif_new_deals">New deals available today</string>
+    <string name="home_just_now">Just now</string>
+    <string name="home_yesterday">Yesterday</string>
+    <string name="home_hours_ago">%s hours ago</string>
+    <string name="home_flash_sale">Flash Sale</string>
+    <string name="home_flash_sale_ending">Ending in</string>
+    <string name="home_search_placeholder">Search products...</string>
+
+    <!-- Category -->
+    <string name="category_fashion">Fashion</string>
+    <string name="category_shoes">Shoes</string>
+    <string name="category_electronics">Electronics</string>
+    <string name="category_beauty">Beauty</string>
+    <string name="category_home">Home &amp; Living</string>
+    <string name="category_sports">Sports</string>
+    <string name="category_books">Books</string>
+    <string name="category_toys">Toys</string>
+    <string name="category_food">Food</string>
+    <string name="category_automotive">Automotive</string>
+    <string name="category_health">Health</string>
+    <string name="category_all">All Products</string>
+    <string name="category_title">Categories</string>
+
+    <!-- Product Detail -->
+    <string name="product_add_to_cart">Add to Cart</string>
+    <string name="product_buy_now">Buy Now</string>
+    <string name="product_description">Description</string>
+    <string name="product_reviews">Reviews</string>
+    <string name="product_specifications">Specifications</string>
+    <string name="product_chat_admin">Chat with Admin</string>
+    <string name="product_wishlist">Wishlist</string>
+    <string name="product_share">Share</string>
+    <string name="product_share_text">Check out this product: %1$s</string>
+    <string name="product_added_to_cart">Added to cart</string>
+    <string name="product_color">Color</string>
+    <string name="product_quantity">Quantity</string>
+    <string name="product_in_stock">In Stock</string>
+    <string name="product_out_of_stock">Out of Stock</string>
+    <string name="product_no_reviews">No reviews yet</string>
+    <string name="product_rating">%1$s (%2$d reviews)</string>
+
+    <!-- Cart -->
+    <string name="cart_title">My Cart (%1$d)</string>
+    <string name="cart_edit">Edit</string>
+    <string name="cart_empty">Your cart is empty</string>
+    <string name="cart_empty_subtitle">Add items to get started</string>
+    <string name="cart_total">Total</string>
+    <string name="cart_discount">Discount</string>
+    <string name="cart_promo_code">Promo Code</string>
+    <string name="cart_apply">Apply</string>
+    <string name="cart_checkout">Checkout</string>
+    <string name="cart_free_shipping">Free Shipping</string>
+    <string name="cart_free_shipping_progress">Add %1$s more for free shipping</string>
+    <string name="cart_select_all">Select All</string>
+    <string name="cart_recommendations">You might also like</string>
+    <string name="cart_vouchers">Vouchers</string>
+    <string name="cart_select_voucher">Select Voucher</string>
+    <string name="cart_enter_promo">Enter promo code</string>
+
+    <!-- Checkout -->
+    <string name="checkout_title">Order Checkout</string>
+    <string name="checkout_shipping">Shipping</string>
+    <string name="checkout_payment">Payment</string>
+    <string name="checkout_review">Review</string>
+    <string name="checkout_confirmation">Confirmation</string>
+    <string name="checkout_continue_payment">Continue to Payment</string>
+    <string name="checkout_continue_review">Continue to Review</string>
+    <string name="checkout_next">Next</string>
+    <string name="checkout_place_order">Place Order</string>
+    <string name="checkout_shipping_address">Shipping Address</string>
+    <string name="checkout_payment_method">Payment Method</string>
+    <string name="checkout_order_summary">Order Summary</string>
+    <string name="checkout_subtotal">Subtotal</string>
+    <string name="checkout_shipping_fee">Shipping Fee</string>
+    <string name="checkout_select_address">Select Address</string>
+    <string name="checkout_select_payment">Select Payment Method</string>
+    <string name="checkout_cod">Cash on Delivery</string>
+    <string name="checkout_credit_card">Credit Card</string>
+    <string name="checkout_momo">MoMo</string>
+    <string name="checkout_zalopay">ZaloPay</string>
+    <string name="checkout_standard_shipping">Standard Shipping</string>
+    <string name="checkout_express_shipping">Express Shipping</string>
+    <string name="checkout_error">Error</string>
+    <string name="checkout_delivery_option">Delivery Option</string>
+    <string name="checkout_order_items">Order Items</string>
+
+    <!-- Orders -->
+    <string name="orders_title">My Orders</string>
+    <string name="orders_subtitle">View and manage your orders</string>
+    <string name="orders_empty">No orders yet</string>
+    <string name="orders_empty_subtitle">Your orders will appear here</string>
+    <string name="orders_all">All</string>
+    <string name="orders_processing">Processing</string>
+    <string name="orders_shipping">Shipping</string>
+    <string name="orders_delivered">Delivered</string>
+    <string name="orders_cancelled">Cancelled</string>
+
+    <!-- Order Detail -->
+    <string name="order_detail_title">Order Details</string>
+    <string name="order_detail_status">Status</string>
+    <string name="order_detail_items">Items</string>
+    <string name="order_detail_shipping_info">Shipping Info</string>
+    <string name="order_detail_payment_info">Payment Info</string>
+    <string name="order_detail_total">Order Total</string>
+    <string name="order_detail_tracking">Track Order</string>
+    <string name="order_detail_cancel">Cancel Order</string>
+    <string name="order_detail_reorder">Reorder</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_my_orders">My Orders</string>
+    <string name="profile_wishlist">Wishlist</string>
+    <string name="profile_saved_addresses">Saved Addresses</string>
+    <string name="profile_payment_methods">Payment Methods</string>
+    <string name="profile_notifications">Notifications</string>
+    <string name="profile_privacy">Privacy</string>
+    <string name="profile_help">Help</string>
+    <string name="profile_about">About</string>
+    <string name="profile_logout">Logout</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_avatar_updated">Avatar updated</string>
+    <string name="profile_avatar_failed">Failed to upload</string>
+    <string name="profile_upload_failed">Failed to upload: %1$s</string>
+    <string name="profile_stats_orders">Orders</string>
+    <string name="profile_stats_wishlist">Wishlist</string>
+    <string name="profile_stats_reviews">Reviews</string>
+
+    <!-- Edit Profile Screen -->
+    <string name="edit_profile_title">Edit Profile</string>
+    <string name="edit_profile_personal_info">Personal Information</string>
+    <string name="edit_profile_name">Name</string>
+    <string name="edit_profile_phone">Phone Number</string>
+    <string name="edit_profile_email">Email</string>
+    <string name="edit_profile_email_hint">Contact support to change your email</string>
+    <string name="edit_profile_security">Security</string>
+    <string name="edit_profile_change_password">Change Password</string>
+    <string name="edit_profile_save">Save Changes</string>
+    <string name="edit_profile_save_success">Profile updated successfully</string>
+    <string name="edit_profile_save_error">Error: %1$s</string>
+    <string name="edit_profile_name_required">Name cannot be empty</string>
+    <string name="edit_profile_password_sent">Password reset email sent. Please check your inbox.</string>
+
+    <!-- Wishlist -->
+    <string name="wishlist_title">Wishlist</string>
+    <string name="wishlist_empty">No items in your wishlist</string>
+    <string name="wishlist_remove">Remove</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_general">General</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_select_language">Select Language</string>
+    <string name="settings_english">English</string>
+    <string name="settings_vietnamese">Tiếng Việt</string>
+    <string name="settings_language_changed">Language has been changed. Restarting app…</string>
+    <string name="settings_dark_mode">Dark Mode</string>
+    <string name="settings_dark_mode_subtitle">Switch between light and dark theme</string>
+
+    <!-- Saved Addresses -->
+    <string name="addresses_title">Saved Addresses</string>
+    <string name="addresses_empty">No saved addresses</string>
+    <string name="addresses_add">Add Address</string>
+    <string name="addresses_edit">Edit Address</string>
+    <string name="addresses_delete">Delete</string>
+    <string name="addresses_default">Default</string>
+    <string name="addresses_set_default">Set as Default</string>
+    <string name="addresses_label">Label</string>
+    <string name="addresses_full_name">Full Name</string>
+    <string name="addresses_phone">Phone Number</string>
+    <string name="addresses_street">Street Address</string>
+    <string name="addresses_city">City</string>
+    <string name="addresses_district">District</string>
+    <string name="addresses_save">Save</string>
+    <string name="addresses_cancel">Cancel</string>
+
+    <!-- Payment Methods -->
+    <string name="payment_title">Payment Methods</string>
+    <string name="payment_empty">No payment methods added</string>
+    <string name="payment_add_card">Add Card</string>
+    <string name="payment_edit_card">Edit Card</string>
+    <string name="payment_delete">Delete</string>
+    <string name="payment_card_number">Card Number</string>
+    <string name="payment_card_holder">Card Holder</string>
+    <string name="payment_expiry">Expiry Date</string>
+    <string name="payment_cvv">CVV</string>
+    <string name="payment_save_card">Save Card</string>
+    <string name="payment_cod_desc">Cash on Delivery</string>
+    <string name="payment_momo_desc">MoMo Wallet</string>
+    <string name="payment_zalopay_desc">ZaloPay Wallet</string>
+
+    <!-- Privacy -->
+    <string name="privacy_title">Privacy Policy</string>
+    <string name="privacy_last_updated">Last updated: 01/08/2026</string>
+    <string name="privacy_section1_title">1. Introduction</string>
+    <string name="privacy_section1_content">AI Shopping Assistant ("we", "the app") is committed to protecting your privacy. This privacy policy explains how we collect, use, and protect your personal information when you use the AI Shopping Assistant app.</string>
+    <string name="privacy_section2_title">2. Information We Collect</string>
+    <string name="privacy_section2_content">We may collect the following types of information:\n\n- Account Information: Name, email, phone number when you register an account.\n- Address Information: Shipping addresses you provide to complete orders.\n- Payment Information: Credit/debit card details (encrypted and securely stored).\n- Usage Data: Product browsing history, searches, orders for personalized experience.\n- Device Information: Device type, operating system, app version.</string>
+    <string name="privacy_section3_title">3. How We Use Your Information</string>
+    <string name="privacy_section3_content">Collected information is used for the following purposes:\n\n- Process and deliver your orders.\n- Personalize shopping experience and recommend relevant products.\n- Improve service quality and develop new features.\n- Send order and promotion notifications (with your consent).\n- Prevent fraud and ensure system security.\n- Comply with legal requirements.</string>
+    <string name="privacy_section4_title">4. Information Sharing</string>
+    <string name="privacy_section4_content">We DO NOT sell your personal information to third parties. Information may be shared in the following cases:\n\n- Shipping partners: To deliver orders to your address.\n- Service providers: Payment processing, data storage partners.\n- Legal requirements: When requested by competent authorities.\n- With your consent: Other cases when you permit.</string>
+    <string name="privacy_section5_title">5. Data Security</string>
+    <string name="privacy_section5_content">We apply technical and organizational security measures to protect your information:\n\n- Data encryption during transmission (SSL/TLS).\n- Payment information encryption (PCI-DSS).\n- Two-factor authentication (2FA) for accounts.\n- Restricted data access for authorized personnel.\n- Regular security audits.</string>
+    <string name="privacy_section6_title">6. Your Rights</string>
+    <string name="privacy_section6_content">You have the following rights regarding your personal data:\n\n- Right to Access: View information we store about you.\n- Right to Rectification: Update inaccurate information.\n- Right to Erasure: Request deletion of your account and data.\n- Right to Object: Opt out of marketing notifications.\n- Right to Complain: File a complaint with data protection authorities.</string>
+    <string name="privacy_section7_title">7. Data Retention</string>
+    <string name="privacy_section7_content">We retain your data for as long as necessary to provide services and comply with legal obligations. When you delete your account, data will be deleted within 30 days, unless longer retention is required by law.</string>
+    <string name="privacy_section8_title">8. Contact</string>
+    <string name="privacy_section8_content">If you have any questions about this privacy policy, please contact:\n\nEmail: privacy@aishopping.com\nAddress: 10th Floor, Landmark Building, Ho Chi Minh City, Vietnam\nPhone: 1900-1234</string>
+
+    <!-- Help -->
+    <string name="help_title">Help Center</string>
+    <string name="help_last_updated">Last updated: 01/08/2026</string>
+    <string name="help_faq">Frequently Asked Questions</string>
+    <string name="help_contact">Contact Support</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_version">Version</string>
+    <string name="about_developer">Developer</string>
+    <string name="about_description">AI Shopping Assistant is a smart shopping app that uses artificial intelligence to provide personalized recommendations and an excellent shopping experience.</string>
+
+    <!-- Map -->
+    <string name="map_title">Nearby Stores</string>
+    <string name="map_search_hint">Search for stores…</string>
+
+    <!-- Camera / Scan -->
+    <string name="scan_title">Scan Product</string>
+    <string name="scan_instruction">Point your camera at a product to scan</string>
+    <string name="scan_permission_denied">Camera permission is required to scan products</string>
+    <string name="scan_permission_required">Camera Permission Required</string>
+    <string name="scan_grant_permission">Grant Permission</string>
+    <string name="scan_open_settings">Open Settings</string>
+    <string name="scan_cancel">Cancel</string>
+    <string name="scan_capture">Capture</string>
+    <string name="scan_searching">Searching…</string>
+    <string name="scan_no_results">No matching products found</string>
+    <string name="scan_analyzing">Analyzing image…</string>
+
+    <!-- ChatBot -->
+    <string name="chatbot_title">AI Shopping Assistant</string>
+    <string name="chatbot_subtitle">Always here to help</string>
+    <string name="chatbot_clear">Clear chat</string>
+    <string name="chatbot_input_hint">Type your message…</string>
+    <string name="chatbot_send">Send</string>
+    <string name="chatbot_empty">How can I help you today?</string>
+
+    <!-- Chat with Admin -->
+    <string name="chat_admin_title">Chat with Admin</string>
+    <string name="chat_input_hint">Type a message…</string>
+    <string name="chat_empty">No messages yet. Start a conversation!</string>
+    <string name="chat_you">You</string>
+    <string name="chat_admin">Admin</string>
+
+    <!-- Admin -->
+    <string name="admin_title">Admin Panel</string>
+    <string name="admin_products">Products</string>
+    <string name="admin_orders">Orders</string>
+    <string name="admin_users">Users</string>
+    <string name="admin_chat_with_user">Chat</string>
+
+    <!-- Common -->
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_back">Back</string>
+    <string name="common_confirm">Confirm</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_save">Save</string>
+    <string name="common_edit">Edit</string>
+    <string name="common_loading">Loading…</string>
+    <string name="common_error">Error</string>
+    <string name="common_retry">Retry</string>
+    <string name="common_previous">Previous</string>
+    <string name="common_next">Next</string>
+    <string name="common_no_internet">No internet connection</string>
+    <string name="common_avatar">Avatar</string>
+
+    <!-- Search -->
+    <string name="search_hint">Search…</string>
+    <string name="search_no_results">No results found</string>
+
+    <!-- Payment Processing -->
+    <string name="payment_processing">Processing Payment</string>
+    <string name="payment_processing_subtitle">Please wait while we process your payment…</string>
+
+    <!-- Recommendations -->
+    <string name="recommendations_title">Recommended for You</string>
+
+    <!-- Review / Rating -->
+    <string name="review_write">Write a Review</string>
+    <string name="review_submit">Submit Review</string>
+    <string name="review_rating">Your Rating</string>
+    <string name="review_comment">Your Comment</string>
+    <string name="review_thanks">Thank you for your review!</string>
+
+    <!-- === Additional i18n keys === -->
+    <string name="scan_image_search">Search by Image</string>
+    <string name="scan_allow">Allow</string>
+    <string name="scan_analyzing_text">Analyzing...</string>
+    <string name="scan_continue">Continue</string>
+    <string name="cart_promo_title">Promo Code</string>
+    <string name="cart_promo_label">Promo Code</string>
+    <string name="cart_promo_placeholder">Enter code...</string>
+    <string name="cart_see_all">See all ></string>
+    <string name="cart_apply_voucher">Apply Voucher</string>
+    <string name="checkout_add_new">+ Add New</string>
+    <string name="checkout_add_address_title">Add New Address</string>
+    <string name="checkout_full_name">Full Name</string>
+    <string name="checkout_error_name_required">Please enter your full name</string>
+    <string name="checkout_phone">Phone Number</string>
+    <string name="checkout_error_phone_required">Please enter your phone number</string>
+    <string name="checkout_address">Address</string>
+    <string name="checkout_error_address_required">Please enter your address</string>
+    <string name="checkout_set_default">Set as default address</string>
+    <string name="checkout_order_code">Order Code</string>
+    <string name="checkout_back_to_home">Back to Home</string>
+    <string name="checkout_edit_cart">Edit Cart</string>
+    <string name="checkout_default_label">Default</string>
+    <string name="order_detail_cancel_confirm_title">Confirm Cancellation</string>
+    <string name="order_detail_cancel_confirm_text">Are you sure you want to cancel this order?</string>
+    <string name="order_detail_cancel_order_button">Cancel Order</string>
+    <string name="order_detail_keep_order">Keep Order</string>
+    <string name="order_detail_thank_you">Thank You!</string>
+    <string name="order_detail_review_recorded">Your review has been recorded.</string>
+    <string name="order_detail_cancel_order_action">Cancel Order</string>
+    <string name="order_detail_share_experience">Share your experience...</string>
+    <string name="order_detail_need_help">Help</string>
+    <string name="order_detail_loading_text">Loading...</string>
+    <string name="map_stores_title">Stores</string>
+    <string name="product_detail_added_dialog_title">Added to Cart</string>
+    <string name="product_detail_added_dialog_text">Product has been added to your cart.</string>
+    <string name="product_detail_stock_remaining">%d items left</string>
+    <string name="product_detail_description_label">Description</string>
+    <string name="product_detail_quantity_label">Quantity:</string>
+    <string name="product_detail_add_button">Add to Cart</string>
+    <string name="product_related_title">Related Products</string>
+    <string name="product_detail_loading_text">Loading...</string>
+    <string name="product_list_no_products">No products</string>
+    <string name="purchase_history_title">Purchase History</string>
+    <string name="purchase_history_empty">No purchase history</string>
+    <string name="about_app_info">App Information</string>
+    <string name="help_screen_title">Help</string>
+    <string name="payment_methods_title">Payment Methods</string>
+    <string name="payment_card_number_label">Card Number</string>
+    <string name="payment_card_holder_label">Card Holder Name</string>
+    <string name="payment_expiry_label">Expiry Date (MM/YY)</string>
+    <string name="payment_set_default">Set as default</string>
+    <string name="payment_cancel_btn">Cancel</string>
+    <string name="payment_save_btn">Save</string>
+    <string name="privacy_screen_title">Privacy Policy</string>
+    <string name="saved_addresses_title">Saved Addresses</string>
+    <string name="saved_addresses_label_hint">Label (e.g. Home, Office)</string>
+    <string name="saved_addresses_full_name">Full Name</string>
+    <string name="saved_addresses_phone">Phone Number</string>
+    <string name="saved_addresses_address">Address</string>
+    <string name="saved_addresses_district">District</string>
+    <string name="saved_addresses_city_province">City/Province</string>
+    <string name="saved_addresses_set_default">Set as default</string>
+    <string name="saved_addresses_cancel_btn">Cancel</string>
+    <string name="saved_addresses_save_btn">Save</string>
+    <string name="recommendations_screen_title">Product Recommendations</string>
+    <string name="recommendations_loading">Loading recommendations...</string>
+    <string name="recommendations_empty">No recommendations</string>
+    <string name="scanner_title">Scan Product</string>
+    <string name="search_placeholder_products">Search products...</string>
+    <string name="search_enter_keyword">Enter keyword to search</string>
+    <string name="search_no_products_found">No products found</string>
+    <string name="chat_input_placeholder">Type a message...</string>
+    <string name="home_notifications_title">Notifications</string>
+    <string name="home_chat_with_ai">Chat with AI</string>
+    <string name="main_ai_chat_title">AI Chat</string>
+    <string name="chatbot_thinking">Thinking...</string>
+    <string name="category_products_price_format">%,.0f VND</string>
+    <string name="auth_reset_password_title">Reset Password</string>
+    <string name="auth_send_btn">Send</string>
+    <string name="admin_ai_assistant">AI Assistant</string>
+    <string name="admin_ask_ai">Ask AI</string>
+    <string name="admin_search_hint">Search anything...</string>
+    <string name="admin_super_admin">Super Admin</string>
+    <string name="admin_dashboard_title">Dashboard</string>
+    <string name="admin_date_range_text">May 20 - May 26, 2024</string>
+    <string name="admin_sales_overview">Sales Overview</string>
+    <string name="admin_this_week">This Week</string>
+    <string name="admin_orders_by_status">Orders by Status</string>
+    <string name="admin_recent_orders">Recent Orders</string>
+    <string name="admin_view_all_orders">View All Orders</string>
+    <string name="admin_top_products">Top Products</string>
+    <string name="admin_view_all_products">View All Products</string>
+    <string name="admin_products_management">Products Management</string>
+    <string name="admin_products_management_desc">Add, edit or remove products from your store</string>
+    <string name="admin_field_description">Description</string>
+    <string name="admin_field_price">Price</string>
+    <string name="admin_field_original_price">Original Price</string>
+    <string name="admin_field_discount_price">Promo Price</string>
+    <string name="admin_field_discount_price_hint">(optional)</string>
+    <string name="admin_barcode_optional">Barcode (optional)</string>
+    <string name="admin_choose_image">Choose Image</string>
+    <string name="admin_image_selected">Image selected</string>
+    <string name="admin_existing_images">Existing images</string>
+    <string name="admin_new_images">New images</string>
+    <string name="admin_orders_management">Orders Management</string>
+    <string name="admin_orders_management_desc">View and manage customer orders</string>
+    <string name="admin_orders_title">Orders Management</string>
+    <string name="admin_orders_subtitle">View and manage customer orders</string>
+    <string name="admin_order_all">All</string>
+    <string name="admin_order_pending">Pending</string>
+    <string name="admin_order_confirmed">Confirmed</string>
+    <string name="admin_order_shipping">Shipping</string>
+    <string name="admin_order_delivered">Delivered</string>
+    <string name="admin_no_orders">No orders found</string>
+    <string name="admin_no_orders_desc">Orders will appear here once customers place them</string>
+    <string name="admin_new_order">New Order</string>
+    <string name="admin_no_orders_found">No orders found</string>
+    <string name="admin_update_status">Update Status</string>
+    <string name="admin_order_number">Order #%s</string>
+    <string name="admin_current_status">Current status: %s</string>
+    <string name="admin_close">Close</string>
+    <string name="admin_categories_title">Categories</string>
+    <string name="admin_categories_desc">Manage your product categories</string>
+    <string name="admin_in_stock_count">%d in stock</string>
+    <string name="admin_customers_title">Customers</string>
+    <string name="admin_customers_desc">Manage your customers and view their activity</string>
+    <string name="admin_coupons_title">Coupons &amp; Promos</string>
+    <string name="admin_coupons_desc">Manage discount codes and vouchers</string>
+    <string name="admin_new_coupon">New Coupon</string>
+    <string name="admin_reviews_title">Reviews</string>
+    <string name="admin_reviews_desc">Customer feedback and ratings</string>
+    <string name="admin_flagged">Flagged</string>
+    <string name="admin_reply">Reply</string>
+    <string name="admin_hide">Hide</string>
+    <string name="admin_analytics_title">Analytics</string>
+    <string name="admin_analytics_desc">Insights and performance metrics</string>
+    <string name="admin_revenue_by_category">Revenue by Category</string>
+    <string name="admin_stock_by_product">Stock by Product</string>
+    <string name="admin_messages_title">Messages</string>
+    <string name="admin_customers_count">%d customers</string>
+    <string name="admin_settings_title">Settings</string>
+    <string name="admin_settings_desc">Configure your store preferences</string>
+    <string name="admin_shop_information">Shop Information</string>
+    <string name="admin_contact_email">Contact Email</string>
+    <string name="admin_notifications_title">Notifications</string>
+    <string name="admin_low_stock_alerts">Low Stock Alerts</string>
+    <string name="admin_low_stock_alerts_desc">Get notified when stock is below 10</string>
+    <string name="admin_email_notifications">Email Notifications</string>
+    <string name="admin_email_notifications_desc">Receive order updates via email</string>
+    <string name="admin_order_settings">Order Settings</string>
+    <string name="admin_auto_confirm_orders">Auto-confirm Orders</string>
+    <string name="admin_auto_confirm_orders_desc">Automatically confirm new orders</string>
+    <string name="admin_danger_zone">Danger Zone</string>
+    <string name="admin_reset_store_data">Reset Store Data</string>
+    <string name="admin_reset_store_data_desc">Delete all products and orders</string>
+    <string name="admin_reset_btn">Reset</string>
+    <string name="admin_save_changes">Save Changes</string>
+    <string name="admin_col_order_id">Order ID</string>
+    <string name="admin_col_customer">Customer</string>
+    <string name="admin_col_date">Date</string>
+    <string name="admin_col_status">Status</string>
+    <string name="admin_col_total">Total</string>
+    <string name="admin_col_action">Action</string>
+    <string name="admin_col_product">Product</string>
+    <string name="admin_col_category">Category</string>
+    <string name="admin_col_price">Price</string>
+    <string name="admin_col_original_price">Orig. Price</string>
+    <string name="admin_col_discount_price">Promo</string>
+    <string name="admin_col_stock">Stock</string>
+    <string name="admin_col_email">Email</string>
+    <string name="admin_col_orders_count">Orders</string>
+    <string name="admin_col_spent">Spent</string>
+    <string name="admin_col_joined">Joined</string>
+    <string name="admin_col_level">Level</string>
+    <string name="admin_col_value">Value</string>
+    <string name="orders_col_order_id">Order ID</string>
+    <string name="orders_col_customer">Customer</string>
+    <string name="orders_col_date">Date</string>
+    <string name="orders_col_status">Status</string>
+    <string name="orders_col_total">Total</string>
+    <string name="orders_col_action">Action</string>
+    <string name="checkout_fast_delivery">Fast Delivery</string>
+    <string name="product_detail">Product Details</string>
+    <string name="product_view_cart">View Cart</string>
+    <string name="store_addr_district_1">123 Nguyen Hue, D1, HCMC</string>
+    <string name="store_addr_district_7">456 Nguyen Thi Thap, D7, HCMC</string>
+    <string name="store_binh_thanh">AI Store Binh Thanh</string>
+    <string name="store_district_1">AI Store District 1</string>
+    <string name="str_2026_ai_shopping_assistant">2026 ai shopping assistant</string>
+    <string name="str_30_ngày_trừ_khi_976fc5">30 ngày trừ khi</string>
+    <string name="str_321_xô_viết_nghệ_f73e8d">321 Xo Viet Nghe Tinh, Binh Thanh</string>
+    <string name="str_789_võ_văn_ngân_c48731">789 Vo Van Ngan, Thu Duc</string>
+    <string name="str_ai_shopping_assistant_chúng_4ac528">Ai shopping assistant chúng</string>
+    <string name="str_ai_shopping_assistant_hỗ_18515f">Ai shopping assistant hỗ</string>
+    <string name="str_bạc_81d928">Silver</string>
+    <string name="str_bạn_có_các_quyền_ecee29">Bạn có các quyền</string>
+    <string name="str_bạn_có_thể_huỷ_b1d583">Bạn có thể huỷ</string>
+    <string name="str_bạn_có_thể_liên_5fdd3b">Bạn có thể liên</string>
+    <string name="str_bạn_có_thể_quản_8df619">Bạn có thể quản</string>
+    <string name="str_bạn_có_thể_theo_b96a30">Bạn có thể theo</string>
+    <string name="str_bạn_cảm_thấy_sản_654ce6">How do you like this product?</string>
+    <string name="str_bạn_cần_hỗ_trợ_4464e6">Need Help?</string>
+    <string name="str_bạn_là_trợ_lý_308fa5">Bạn là trợ lý 308fa5</string>
+    <string name="str_bị_lỗi_từ_nhà_78e05f">Received item has zipper defect. Requesting return.</string>
+    <string name="str_chat_trực_tuyến_nhấn_edfc0f">Chat trực tuyến nhấn</string>
+    <string name="str_chat_với_khách_hàng_6f1304">Chat with customer</string>
+    <string name="str_chi_tiết_sản_phẩm_ae937d">Product Details</string>
+    <string name="str_chia_sẻ_qua_daf04f">Share via</string>
+    <string name="str_chuyển_sang_trạng_thái_0c98f3">Order status updated</string>
+    <string name="str_chính_sách_bảo_mật_aeac35">Chính sách bảo mật</string>
+    <string name="str_chính_sách_đổi_trả_be45ef">Received item has zipper defect. Requesting return.</string>
+    <string name="str_chúng_tôi_chấp_nhận_2392b2">Contact Us</string>
+    <string name="str_chúng_tôi_có_thể_f47a1b">Contact Us</string>
+    <string name="str_chúng_tôi_không_bán_55be5c">Contact Us</string>
+    <string name="str_chúng_tôi_lưu_trữ_1302bd">Contact Us</string>
+    <string name="str_chúng_tôi_sẽ_gửi_676e62">Contact Us</string>
+    <string name="str_chúng_tôi_áp_dụng_94bf36">Contact Us</string>
+    <string name="str_chưa_có_thẻ_nào_1f7755">No saved cards</string>
+    <string name="str_chưa_có_tin_nhắn_5acc85">No messages yet</string>
+    <string name="str_chưa_có_địa_chỉ_c4a48a">No saved addresses</string>
+    <string name="str_chưa_qua_sử_dụng_dd70e0">AI-powered smart shopping app</string>
+    <string name="str_chỉ_trả_về_json_bff586">Chỉ trả về json bff586)"".trimindent</string>
+    <string name="str_chọn_wishlist_bc3539">Chọn wishlist</string>
+    <string name="str_chống_ồn_4f705f">Noise Cancelling</string>
+    <string name="str_chờ_xác_nhận_c30a49">Awaiting Confirmation</string>
+    <string name="str_cá_nhân_hoá_trải_cd6f58">to personalize your shopping experience. Discover thousands of</string>
+    <string name="str_câu_hỏi_thường_gặp_4c282b">Câu hỏi thường gặp</string>
+    <string name="str_cải_thiện_chất_lượng_21fad1">Good quality product, fast delivery!</string>
+    <string name="str_cảm_ơn_bạn_đã_60d7bb">Thank you! Your order has been confirmed and will be delivered soon.</string>
+    <string name="str_cần_hỗ_trợ_16d6a5">Need Help?</string>
+    <string name="str_cần_quyền_truy_cập_3e5836">Camera Access Required</string>
+    <string name="str_cập_nhật_sản_phẩm_802850">Product updated successfully</string>
+    <string name="str_của_bạn_khi_bạn_86ea54">Thank you! Your order has been confirmed and will be delivered soon.</string>
+    <string name="str_danh_sách_yêu_thích_8018e7">Danh sách yêu thích</string>
+    <string name="str_dữ_liệu_sử_dụng_d7374b">AI-powered smart shopping app</string>
+    <string name="str_dự_kiến_giao_10_fc06d4">Estimated delivery: Today, before 9:00 PM</string>
+    <string name="str_dự_kiến_giao_8_0fd411">Estimated delivery: Today, before 9:00 PM</string>
+    <string name="str_dự_kiến_giao_hôm_4787c4">Estimated delivery: Today, before 9:00 PM</string>
+    <string name="str_giao_hàng_hỏa_tốc_60c939">Express Delivery</string>
+    <string name="str_giao_hàng_nhanh_8c0cdc">Fast Delivery</string>
+    <string name="str_giày_sneaker_nike_cd62c6">Nike Sneakers</string>
+    <string name="str_giày_đẹp_đúng_size_587e48">Nice shoes, correct size. Carefully packaged.</string>
+    <string name="str_giảm_2_614941">Decrease</string>
+    <string name="str_giảm_facada">Decrease</string>
+    <string name="str_giới_hạn_quyền_truy_afa4f5">Camera Access Required</string>
+    <string name="str_gửi_thông_báo_về_f7355e">Gửi thông báo về</string>
+    <string name="str_gửi_đánh_giá_thất_e9bf93">Review submission failed, please try again</string>
+    <string name="str_hiện_tại_ứng_dụng_2001ed">App needs camera access to search products by photo</string>
+    <string name="str_hotline_19005678_800_2200_1e64ac">Hotline 19005678 800 2200</string>
+    <string name="str_hàng_nhận_bị_lỗi_749f90">Received item has zipper defect. Requesting return.</string>
+    <string name="str_hãy_gửi_tin_nhắn_805244">Send the first message to start chatting</string>
+    <string name="str_hồng_e45511">Pink</string>
+    <string name="str_hỗ_trợ_visa_mastercard_cd9718">Supports Visa, Mastercard, JCB</string>
+    <string name="str_hủy_đơn_hàng_thất_b8cf19">Failed to cancel order</string>
+    <string name="str_idtoken_is_null_â_708791">Idtoken is null â</string>
+    <string name="str_khi_xem_chi_tiết_0b3b08">Product Details</string>
+    <string name="str_khám_phá_sản_phẩm_4df01b">Discover Smart Products</string>
+    <string name="str_không_có_sản_phẩm_eef6f8">No products found</string>
+    <string name="str_không_có_voucher_nào_6788d2">No vouchers available</string>
+    <string name="str_không_thể_gửi_email_9d7bd6">Could not send password reset email</string>
+    <string name="str_không_thể_nhận_diện_20f310">Could not send password reset email</string>
+    <string name="str_không_thể_tải_gợi_b69c95">Could not load recommendations. Please try again.</string>
+    <string name="str_không_tìm_thấy_sản_5bc1a8">App needs camera access to search products by photo</string>
+    <string name="str_kiểm_tra_bảo_mật_ed6882">Kiểm tra bảo mật</string>
+    <string name="str_liên_hệ_83917b">Contact Us</string>
+    <string name="str_liên_hệ_với_chúng_7b5698">Contact Us</string>
+    <string name="str_làm_thế_nào_để_0e3a0f">How do you like this product?</string>
+    <string name="str_làm_thế_nào_để_5427b8">How do you like this product?</string>
+    <string name="str_làm_thế_nào_để_940e8a">How do you like this product?</string>
+    <string name="str_làm_thế_nào_để_e86406">How do you like this product?</string>
+    <string name="str_lái_khãng_láºy_äæác_ccefdb">Lái khãng láºy äæác</string>
+    <string name="str_lái_mạng_vui_lòng_33b09e">Lái mạng vui lòng</string>
+    <string name="str_lưu_thất_bại_3bc4e5">Save Failed</string>
+    <string name="str_miễn_phí_a3ca98">Free</string>
+    <string name="str_mã_hoá_dữ_liệu_7acc75">Mã hoá dữ liệu</string>
+    <string name="str_mã_hoá_thông_tin_8758a8">Order Information</string>
+    <string name="str_mã_không_hợp_lệ_269bf4">Invalid code</string>
+    <string name="str_mã_đơn_e51707">Order ID</string>
+    <string name="str_mật_khẩu_phải_ít_0f6556">Password must be at least 6 characters</string>
+    <string name="str_ngày_phát_hành_a80703">Release Date</string>
+    <string name="str_ngày_đặt_b52e0f">Order Date</string>
+    <string name="str_ngăn_chặn_gian_lận_6bac18">Ngăn chặn gian lận</string>
+    <string name="str_nhà_cung_cấp_dịch_8a873f">Nhà cung cấp dịch</string>
+    <string name="str_nhà_cửa_đời_sống_31be62">Nhà cửa đời sống</string>
+    <string name="str_nhấn_vào_sản_phẩm_fb1b3f">Good quality product, fast delivery!</string>
+    <string name="str_nếu_bạn_có_bất_f1814e">Nếu bạn có bất</string>
+    <string name="str_phiên_bản_100_376f48">Version 1.0.0</string>
+    <string name="str_phí_vận_chuyển_sẽ_89dbb9">Shipping Method</string>
+    <string name="str_phí_vận_chuyển_được_67b169">Shipping Method</string>
+    <string name="str_phí_vận_chuyển_được_d85688">Shipping Method</string>
+    <string name="str_phía_dưới_tại_đây_7f9643">Phía dưới tại đây</string>
+    <string name="str_phương_thức_có_sẵn_44c52b">Available Methods</string>
+    <string name="str_phương_thức_thanh_toán_89567e">Total Payment</string>
+    <string name="str_phương_thức_vận_chuyển_9350cd">Shipping Method</string>
+    <string name="str_phổ_biến_73d874">Popular</string>
+    <string name="str_pin_yếu_dùng_được_d2e37a">Weak battery, lasts only 2 hours.</string>
+    <string name="str_quyền_camera_bị_từ_14a050">Camera Permission Denied</string>
+    <string name="str_quyền_chỉnh_sửa_cập_a92cc6">Camera Access Required</string>
+    <string name="str_quyền_khiếu_nại_gửi_032ccf">Quyền khiếu nại gửi</string>
+    <string name="str_quyền_truy_cập_xem_f00b15">Camera Access Required</string>
+    <string name="str_quyền_từ_chối_từ_a36cea">Camera Permission Denied</string>
+    <string name="str_quyền_xoá_yêu_cầu_e2565d">Received item has zipper defect. Requesting return.</string>
+    <string name="str_reviewcount_đánh_giá_6ec950">%d reviews</string>
+    <string name="str_rất_hài_lòng_sẽ_597935">Very satisfied! Will continue supporting this shop.</string>
+    <string name="str_sau_đó_vào_giỏ_12a12f">Sau đó vào giỏ</string>
+    <string name="str_sạc_nhanh_03aef4">Fast Charging</string>
+    <string name="str_sản_phẩm_chất_lượng_dfdc1f">Good quality product, fast delivery!</string>
+    <string name="str_sản_phẩm_nhận_đề_352790">products, get smart recommendations, and shop easier than ever.</string>
+    <string name="str_sản_phẩm_đã_đặt_e8328c">Ordered Products</string>
+    <string name="str_thanh_toán_khi_nhận_778912">Cash on Delivery (COD)</string>
+    <string name="str_thanh_toán_khi_nhận_f52eee">Cash on Delivery (COD)</string>
+    <string name="str_theo_ngôn_ngữ_hệ_6bb59c">Theo ngôn ngữ hệ</string>
+    <string name="str_theo_thời_gian_thực_1fdb9f">Theo thời gian thực</string>
+    <string name="str_thu_gọn_5d7176">Thu gọn</string>
+    <string name="str_thành_tiền_d1842d">Subtotal</string>
+    <string name="str_thêm_sản_phẩm_thành_efe11c">Product added successfully</string>
+    <string name="str_thêm_sản_phẩm_để_991e7f">Add products to start shopping</string>
+    <string name="str_thông_tin_có_thể_e6cca7">No messages yet</string>
+    <string name="str_thông_tin_thanh_toán_86cc25">Order Information</string>
+    <string name="str_thông_tin_thiết_bị_3d8bb3">Order Information</string>
+    <string name="str_thông_tin_thu_thập_72b138">Order Information</string>
+    <string name="str_thông_tin_tài_khoản_13e404">Order Information</string>
+    <string name="str_thông_tin_đơn_hàng_93a5ec">Order Information</string>
+    <string name="str_thông_tin_địa_chỉ_85ec99">Order Information</string>
+    <string name="str_thường_giao_trong_24h_af38ac">Usually delivered within 24h</string>
+    <string name="str_thẻ_tín_dụng_ghi_56f907">Credit / Debit Card</string>
+    <string name="str_thẻ_tín_dụng_ghi_dc18ff">Credit / Debit Card</string>
+    <string name="str_thẻ_tín_dụng_ghi_e7c34c">Credit / Debit Card</string>
+    <string name="str_trắng_c6f66b">White</string>
+    <string name="str_tuân_thủ_các_yêu_9776be">Tuân thủ các yêu</string>
+    <string name="str_tìm_câu_trả_lời_18825f">Tìm câu trả lời</string>
+    <string name="str_tìm_sản_phẩm_thương_8944f1">Search products, brands...</string>
+    <string name="str_tím_13ff1d">Purple</string>
+    <string name="str_tôi_có_thể_huỷ_d7ca3c">Tôi có thể huỷ</string>
+    <string name="str_tôi_quên_mật_khẩu_9ae1b0">Please enter email to reset password</string>
+    <string name="str_túi_xách_da_f39823">Leather Handbag</string>
+    <string name="str_tăng_5dc5cc">Increase</string>
+    <string name="str_tại_màn_hình_đăng_53b6fe">Tại màn hình đăng</string>
+    <string name="str_tạm_ổn_màu_hơi_0ffc6f">Okay, color slightly different from picture.</string>
+    <string name="str_tổng_thanh_toán_afe882">Total Payment</string>
+    <string name="str_vui_lòng_không_thoát_3c87b3">Please do not exit the app</string>
+    <string name="str_vui_lòng_kiểm_tra_77c81a">Please enter your full name</string>
+    <string name="str_vui_lòng_nhập_email_4fab6d">Please enter email to reset password</string>
+    <string name="str_vui_lòng_nhập_họ_d7a708">Please enter your full name</string>
+    <string name="str_vui_lòng_nhập_đầy_506c90">Please enter full email and password</string>
+    <string name="str_vui_lòng_nhập_đầy_deebbe">Please enter full email and password</string>
+    <string name="str_vui_lòng_nhập_địa_0c0ddd">Please enter delivery address</string>
+    <string name="str_vui_lòng_đăng_nhập_7bec0f">Please log in</string>
+    <string name="str_và_nhấn_nút_huỷ_08c7f4">Và nhấn nút huỷ</string>
+    <string name="str_và_tuân_thủ_nghĩa_712aeb">Và tuân thủ nghĩa</string>
+    <string name="str_vàng_6f33f6">Yellow</string>
+    <string name="str_vào_cài_đặt_quyền_0795a9">Go to Settings > Permissions to grant camera access</string>
+    <string name="str_ví_momon_48668c">Ví momon</string>
+    <string name="str_ví_zalopaynn_c55cb8">Ví zalopaynn</string>
+    <string name="str_vừa_xong_23933c">Just now</string>
+    <string name="str_xanh_dương_d1ba5b">Blue</string>
+    <string name="str_xanh_lá_8f3df1">Green</string>
+    <string name="str_xem_giỏ_hàng_dd3549">View Cart</string>
+    <string name="str_xin_lỗi_tôi_đang_52052b">Sorry, having trouble. Please try again later.</string>
+    <string name="str_xoá_d97032">Delete Failed</string>
+    <string name="str_xoá_thất_bại_a0836d">Delete Failed</string>
+    <string name="str_xác_thực_hai_lớp_7dc9e3">Xác thực hai lớp</string>
+    <string name="str_xám_3b86b9">Gray</string>
+    <string name="str_xóa_sản_phẩm_thành_85349f">Product deleted successfully</string>
+    <string name="str_xử_lý_và_giao_db5d81">Thank you! Your order has been confirmed and will be delivered soon.</string>
+    <string name="str_yêu_cầu_pháp_lý_78fbdf">Received item has zipper defect. Requesting return.</string>
+    <string name="str_áo_thun_cotton_d0f08c">Cotton T-Shirt</string>
+    <string name="str_đa_điểm_17c363">Multipoint</string>
+    <string name="str_đang_gửi_4b075d">Sending...</string>
+    <string name="str_đang_xử_lý_thanh_88a18e">Processing payment...</string>
+    <string name="str_đen_861ef1">Black</string>
+    <string name="str_điểm_nổi_bật_09656d">Highlights</string>
+    <string name="str_điện_thoại_19001234_55ea52">Điện thoại 19001234</string>
+    <string name="str_đánh_giá_sản_phẩm_c42157">Product Reviews</string>
+    <string name="str_đánh_giá_đơn_hàng_c06a87">Review Order</string>
+    <string name="str_đã_chọn_c2be03">Selected</string>
+    <string name="str_đã_cập_nhật_trạng_0e2a81">Order status updated</string>
+    <string name="str_đã_lưu_thẻ_a00411">Card Saved</string>
+    <string name="str_đã_lưu_địa_chỉ_b91a7e">Address Saved</string>
+    <string name="str_đã_xoá_thẻ_2d9403">Card Deleted</string>
+    <string name="str_đã_xoá_địa_chỉ_c9af5e">Address Deleted</string>
+    <string name="str_đã_xác_nhận_c05443">Confirmed</string>
+    <string name="str_đã_áp_dụng_9b190a">Applied</string>
+    <string name="str_đơn_hàng_từ_500000đ_b631e3">Order delivered successfully</string>
+    <string name="str_đơn_hàng_đang_chờ_98eab9">Order pending confirmation</string>
+    <string name="str_đơn_hàng_đang_được_58bdb9">Order is being delivered</string>
+    <string name="str_đơn_hàng_đã_bị_d13626">Order cancelled</string>
+    <string name="str_đơn_hàng_đã_giao_48c173">Order delivered successfully</string>
+    <string name="str_đơn_hàng_đã_được_90a825">Order confirmed</string>
+    <string name="str_được_sự_đồng_ý_11d8c8">Được sự đồng ý</string>
+    <string name="str_đặt_hàng_thành_công_e848c7">Order Placed Successfully!</string>
+    <string name="str_đặt_hàng_thất_bại_b94a26">Order Failed</string>
+    <string name="str_để_cá_nhân_hoá_c8b9db">to personalize your shopping experience. Discover thousands of</string>
+    <string name="str_để_đặt_hàng_bạn_2ecd5a">Go to Settings > Permissions to grant camera access</string>
+    <string name="str_địa_chỉ_tầng_10_ea4638">Please enter delivery address</string>
+    <string name="str_đối_tác_vận_chuyển_5d7132">Shipping Method</string>
+    <string name="str_đồng_hồ_casio_9e9075">Casio Watch</string>
+    <string name="str_ứng_dụng_có_hỗ_7cf374">App needs camera access to search products by photo</string>
+    <string name="str_ứng_dụng_cần_quyền_73bf80">App needs camera access to search products by photo</string>
+    <string name="str_ứng_dụng_mua_sắm_8e5d0a">AI-powered smart shopping app</string>
+    <string name="str_and">and</string>
+    <string name="str_check_out_product">Check out this product</string>
+    <string name="str_color">Color</string>
+    <string name="str_current_status">Current Status:</string>
+    <string name="str_customer">Customer</string>
+    <string name="str_customers">customers</string>
+    <string name="str_error_prefix">Error</string>
+    <string name="str_found">Found</string>
+    <string name="str_hours_ago">hours ago</string>
+    <string name="str_image_analysis_error">Image analysis error</string>
+    <string name="str_min_order">Min order</string>
+    <string name="str_minutes_ago">minutes ago</string>
+    <string name="str_more_products">more products</string>
+    <string name="str_not_exist">does not exist</string>
+    <string name="str_not_found_code">Code not found</string>
+    <string name="str_only">only</string>
+    <string name="str_order_hash">Order</string>
+    <string name="str_products">Products</string>
+    <string name="str_products_lower">products</string>
+    <string name="str_promo_applied">Applied</string>
+    <string name="str_red">Red</string>
+    <string name="str_remaining">Remaining</string>
+    <string name="str_reviews_lower">reviews</string>
+    <string name="str_search_error">Search error</string>
+    <string name="str_total">Total</string>
+    <string name="str_unknown">Unknown</string>
+	<string name="checkout_fast_deliveryất_c08cdf">Fast Delivery</string>
+	<string name="str_product">Product</string>
+	<string name="store_district_1ận_1_e32e69">District 1</string>
+	<string name="store_addr_district_1ễn_huệ_q1_ad84e5">Nguyen Hue, District 1</string>
+	<string name="store_district_1ận_7_2fc96d">District 7</string>
+	<string name="store_addr_district_7ễn_thị_thập_5f5ea2">Nguyen Thi Thap, District 7</string>
+	<string name="store_binh_thanhủ_đức_0967b8">Thu Duc</string>
+	<string name="store_binh_thanhình_thạnh_848a0a">Binh Thanh</string>
+	<string name="order_detail_cancel_confirm_message">Are you sure you want to cancel this order?</string>
+	<string name="order_detail_cancel_confirm">Confirm Cancel</string>
+	<string name="order_detail_keep">Keep Order</string>
+	<string name="order_detail_review_thanks_title">Thank you!</string>
+	<string name="order_detail_cancel_order">Cancel Order</string>
+	<string name="order_detail_review_placeholder">Write your review...</string>
+	<string name="order_detail_help">Help</string>
+	<string name="product_detail_added_to_cart_title">Added to Cart</string>
+	<string name="product_detail_added_to_cart_message">Item has been added to your cart</string>
+	<string name="payment_methods_screen_title">Payment Methods</string>
+	<string name="saved_addresses_screen_title">Saved Addresses</string>
+	<string name="scanner_continue">Continue</string>
+    <string name="admin_ask_ai_desc">Ask AI to get insights about your store.</string>
+
+    <string name="admin_welcome_message">Welcome back, Admin! Here\'s what\'s happening at your store today.</string>
+
+    <string name="admin_stat_total_sales">Total Sales</string>
+
+    <string name="admin_stat_total_products">Total Products</string>
+
+    <string name="admin_stat_total_stock">Total Stock</string>
+
+    <string name="admin_stat_total">Total</string>
+
+    <string name="admin_stat_active">Active</string>
+    <string name="admin_stat_vs_last_week">vs last week</string>
+
+    <string name="admin_stat_revenue">Revenue</string>
+
+    <string name="admin_stat_avg_cust">Avg/Cust</string>
+
+    <string name="admin_stat_total_categories">Total Categories</string>
+
+    <string name="admin_stat_avg_rating">Avg Rating</string>
+
+    <string name="admin_stat_total_redeemed">Total Redeemed</string>
+
+    <string name="admin_stat_inventory_value">Inventory Value</string>
+
+    <string name="admin_stat_top_category">Top Category</string>
+
+    <string name="admin_stat_na">N/A</string>
+
+    <string name="admin_vs_last_week">%s vs last week</string>
+
+    <string name="admin_coming_soon">%s — Coming Soon</string>
+
+    <string name="admin_status_pending">Pending</string>
+
+    <string name="admin_status_processing">Processing</string>
+
+    <string name="admin_status_shipped">Shipped</string>
+
+    <string name="admin_status_delivered">Delivered</string>
+
+    <string name="admin_status_cancelled">Cancelled</string>
+
+    <string name="admin_status_confirmed">Confirmed</string>
+
+    <string name="admin_status_shipping">Shipping</string>
+
+    <string name="admin_status_active">Active</string>
+
+    <string name="admin_status_vip">VIP</string>
+
+    <string name="admin_status_inactive">Inactive</string>
+
+    <string name="admin_status_new">New</string>
+
+    <string name="admin_status_expired">Expired</string>
+
+    <string name="admin_status_published">Published</string>
+
+    <string name="admin_status_all">All</string>
+
+    <string name="admin_edit_product">Edit Product</string>
+
+    <string name="admin_add_new_product">Add New Product</string>
+
+    <string name="admin_field_product_name">Product Name</string>
+
+    <string name="admin_field_brand">Brand</string>
+
+    <string name="admin_btn_update">Update</string>
+
+    <string name="admin_btn_add_product">Add Product</string>
+
+    <string name="admin_btn_cancel">Cancel</string>
+
+    <string name="admin_product_list_count">Product List (%d)</string>
+
+    <string name="admin_no_products_yet">No products yet</string>
+    <string name="admin_products_subtitle">Add, edit and manage product inventory</string>
+    <string name="admin_col_no">No.</string>
+    <string name="admin_col_image">Image</string>
+    <string name="admin_col_name">Name</string>
+    <string name="admin_status_in_stock">In Stock</string>
+    <string name="admin_btn_edit">Edit</string>
+    <string name="admin_btn_confirm_delete">Confirm Delete</string>
+    <string name="admin_btn_confirm_delete_msg">Are you sure you want to delete "%s"? This action cannot be undone.</string>
+    <string name="admin_pagination_page">Page %d / %d</string>
+
+    <string name="admin_search_orders">Search orders...</string>
+
+    <string name="admin_search_customers">Search customers...</string>
+
+    <string name="admin_orders_count">%d orders</string>
+
+    <string name="admin_out_of_stock">Out of Stock</string>
+
+    <string name="admin_low_stock">Low Stock</string>
+
+    <string name="admin_stock_medium">Medium</string>
+
+    <string name="admin_stock_high">High</string>
+
+    <string name="admin_settings_shop_name">Shop Name</string>
+
+    <string name="admin_settings_currency">Currency</string>
+
+    <string name="admin_products_in_stock">%d products · Avg price %s</string>
+
+    <string name="admin_app_title">AI ShoppingAssistant</string>
+
+    <string name="admin_profile_admin">Admin</string>
+
+    <string name="admin_user_admin">Admin</string>
+
+    <string name="admin_customers_table_email">Email</string>
+
+    <string name="admin_customers_table_orders">Orders</string>
+
+    <string name="admin_customers_table_spent">Spent</string>
+
+    <string name="admin_customers_table_status">Status</string>
+
+    <string name="admin_customers_table_joined">Joined</string>
+
+    <string name="admin_coupons_active_count">Active</string>
+
+    <string name="admin_stat_products">Products</string>
+    <string name="admin_stat_orders">Orders</string>
+    <string name="admin_stat_customers">Customers</string>
+
+    <string name="admin_field_stock">Stock</string>
+
+    <string name="admin_field_category_form">Category</string>
+
+    <string name="admin_btn_new_order">New Order</string>
+
+    <string name="admin_btn_new_coupon">New Coupon</string>
+
+    <string name="admin_product_image_desc">Product image</string>
+
+    <string name="admin_analytics">Analytics</string>
+    <string name="admin_btn_ask_ai">Ask AI</string>
+    <string name="admin_btn_choose_image">Choose Image</string>
+    <string name="admin_btn_hide">Hide</string>
+    <string name="admin_btn_reply">Reply</string>
+    <string name="admin_reply_dialog_title">Reply to review</string>
+    <string name="admin_reply_hint">Type your reply...</string>
+    <string name="admin_btn_send">Send</string>
+    <string name="admin_reply_success">Reply sent successfully</string>
+    <string name="admin_replied">Replied</string>
+    <string name="admin_categories_manage_desc">Browse and manage product categories</string>
+    <string name="admin_coupon_expiry">Exp: %s</string>
+    <string name="admin_coupons">Coupons</string>
+    <string name="admin_coupons_manage_desc">Create and manage discount coupons</string>
+    <string name="admin_flash_sale">Flash Sale</string>
+    <string name="admin_promo">Promo Banner</string>
+    <string name="admin_flash_sale_manage_desc">Manage flash sale products and timing</string>
+    <string name="admin_flash_sale_dialog_title">Add Flash Sale</string>
+    <string name="admin_flash_sale_add_product">Add Product</string>
+    <string name="admin_flash_sale_select_product">Select Product</string>
+    <string name="admin_flash_sale_sale_price">Sale Price</string>
+    <string name="admin_flash_sale_discount_percent">Discount %</string>
+    <string name="admin_flash_sale_stock">Stock</string>
+    <string name="admin_flash_sale_start_time">Start Time</string>
+    <string name="admin_flash_sale_end_time">End Time</string>
+    <string name="admin_flash_sale_no_products">No flash sale products yet</string>
+    <string name="admin_flash_sale_active">Active</string>
+    <string name="admin_flash_sale_inactive">Inactive</string>
+    <string name="admin_flash_sale_sold">Sold: %d</string>
+    <string name="admin_flash_sale_delete_confirm">Delete this flash sale item?</string>
+    <string name="admin_flash_sale_original_price">Original Price</string>
+    <string name="admin_customers">Customers</string>
+    <string name="admin_customers_manage_desc">View and manage customer accounts</string>
+    <string name="admin_customers_search_hint">Search by name or email…</string>
+    <string name="admin_customers_filter_all">All</string>
+    <string name="admin_customers_filter_admin">Admin</string>
+    <string name="admin_customers_filter_customer">Customer</string>
+    <string name="admin_customers_empty_title">No customers yet</string>
+    <string name="admin_customers_empty_desc">Customer accounts will appear here once they sign up.</string>
+    <string name="admin_customers_col_stt">#</string>
+    <string name="admin_customers_col_name">Name</string>
+    <string name="admin_customers_col_email">Email</string>
+    <string name="admin_customers_col_phone">Phone</string>
+    <string name="admin_customers_col_role">Role</string>
+    <string name="admin_customers_col_joined">Joined</string>
+    <string name="admin_customers_col_status">Status</string>
+    <string name="admin_customers_col_actions">Actions</string>
+    <string name="admin_customers_role_admin">Admin</string>
+    <string name="admin_customers_role_customer">Customer</string>
+    <string name="admin_customers_status_active">Active</string>
+    <string name="admin_customers_status_inactive">Inactive</string>
+    <string name="admin_customers_locked">Locked</string>
+    <string name="admin_customers_btn_detail">Details</string>
+    <string name="admin_customers_btn_promote">Promote</string>
+    <string name="admin_customers_btn_demote">Demote</string>
+    <string name="admin_customers_btn_lock">Lock</string>
+    <string name="admin_customers_btn_unlock">Unlock</string>
+    <string name="admin_customers_dialog_role_title">Change Role</string>
+    <string name="admin_customers_dialog_role_msg">Change role of %s?</string>
+    <string name="admin_customers_dialog_lock_title">Account Lock</string>
+    <string name="admin_customers_dialog_lock_msg">Lock account of %s?</string>
+    <string name="admin_customers_dialog_unlock_msg">Unlock account of %s?</string>
+    <string name="admin_customers_dialog_detail_title">Customer Details</string>
+    <string name="admin_customers_dialog_confirm">Confirm</string>
+    <string name="admin_customers_page_of">Page %d / %d</string>
+    <string name="admin_delete">Delete</string>
+    <string name="admin_field_barcode_optional">Barcode (optional)</string>
+    <string name="admin_in_stock">in stock</string>
+    <string name="admin_logo_assistant">Assistant</string>
+    <string name="admin_logo_brand">AI Shopping</string>
+    <string name="admin_orders_manage_desc">Track and manage customer orders</string>
+    <string name="admin_products_manage_desc">Add, edit, and manage product inventory</string>
+    <string name="admin_reviews">Reviews</string>
+    <string name="admin_reviews_manage_desc">Manage product reviews and ratings</string>
+    <string name="admin_no_reviews">No reviews yet.</string>
+    <string name="admin_role_super_admin">Super Admin</string>
+    <string name="admin_search_anything">Search anything...</string>
+    <string name="admin_settings">Settings</string>
+    <string name="admin_settings_auto_confirm">Auto-confirm Orders</string>
+    <string name="admin_settings_auto_confirm_desc">Automatically confirm incoming orders</string>
+    <string name="admin_settings_contact_email">Contact Email</string>
+    <string name="admin_settings_danger_zone">Danger Zone</string>
+    <string name="admin_settings_email_desc">Receive updates via email</string>
+    <string name="admin_settings_email_notifications">Email Notifications</string>
+    <string name="admin_settings_low_stock_alerts">Low Stock Alerts</string>
+    <string name="admin_settings_low_stock_desc">Get notified when products run low</string>
+    <string name="admin_settings_notifications">Notifications</string>
+    <string name="admin_settings_order_settings">Order Settings</string>
+    <string name="admin_settings_reset_btn">Reset</string>
+    <string name="admin_settings_reset_data">Reset Store Data</string>
+    <string name="admin_settings_reset_desc">Permanently delete all store data. This action cannot be undone.</string>
+    <string name="admin_settings_save_changes">Save Changes</string>
+    <string name="admin_settings_shop_info">Shop Information</string>
+    <string name="admin_settings_shop_address">Shop Address</string>
+    <string name="admin_settings_shop_phone">Shop Phone</string>
+    <string name="admin_settings_shop_email">Shop Email</string>
+    <string name="admin_settings_shop_description">Shop Description</string>
+    <string name="admin_settings_saved">Settings saved successfully</string>
+    <string name="admin_settings_shop_slogan">Slogan</string>
+    <string name="admin_settings_app_config">App Configuration</string>
+    <string name="admin_settings_dark_mode">Dark Mode</string>
+    <string name="admin_settings_dark_mode_desc">Switch between light and dark theme</string>
+    <string name="admin_settings_language">Language</string>
+    <string name="admin_settings_push_notifications">Push Notifications</string>
+    <string name="admin_settings_push_desc">Receive push notifications for orders and alerts</string>
+    <string name="admin_settings_data">Data</string>
+    <string name="admin_settings_sync_data">Sync Data</string>
+    <string name="admin_settings_sync_btn">Sync Now</string>
+    <string name="admin_settings_last_sync">Last sync</string>
+    <string name="admin_settings_synced">Data synced successfully</string>
+    <string name="admin_settings_clear_cache">Clear Cache</string>
+    <string name="admin_settings_clear_cache_desc">Clear local cached data to free up space</string>
+    <string name="admin_settings_clear_cache_btn">Clear</string>
+    <string name="admin_settings_clear_cache_confirm">This will clear all locally cached data. Your cloud data will not be affected. Continue?</string>
+    <string name="admin_settings_cache_cleared">Cache cleared successfully</string>
+    <string name="admin_settings_about">About</string>
+    <string name="admin_settings_version">App Version</string>
+    <string name="admin_settings_terms">Terms of Service</string>
+    <string name="admin_settings_privacy">Privacy Policy</string>
+    <string name="admin_status_flagged">Flagged</string>
+    <!-- Orders Screen (User-facing) -->
+    <string name="orders_screen_title">Orders Management</string>
+    <string name="orders_screen_subtitle">View and manage customer orders</string>
+    <string name="order_status_all">All</string>
+    <string name="order_status_pending">Pending</string>
+    <string name="order_status_confirmed">Confirmed</string>
+    <string name="order_status_shipping">Shipping</string>
+    <string name="order_status_delivered">Delivered</string>
+    <string name="order_status_cancelled">Cancelled</string>
+    <string name="orders_screen_count">%d orders</string>
+    <string name="orders_screen_no_orders">No orders found</string>
+    <string name="orders_screen_no_orders_desc">Orders will appear here once customers place them</string>
+    <string name="orders_screen_column_order_id">Order ID</string>
+    <string name="orders_screen_column_customer">Customer</string>
+    <string name="orders_screen_column_date">Date</string>
+    <string name="orders_screen_column_status">Status</string>
+    <string name="orders_screen_column_total">Total</string>
+    <string name="orders_screen_column_action">Action</string>
+    <string name="orders_screen_view">View</string>
+    <string name="orders_screen_back">Back</string>
+    <string name="coupon_title">Coupons &amp; Deals</string>
+    <string name="coupon_available">Available</string>
+    <string name="coupon_saved">Saved</string>
+    <string name="coupon_claim">Claim</string>
+    <string name="coupon_claimed">Claimed</string>
+    <string name="coupon_expired">Expired</string>
+    <string name="coupon_min_order">Min. order: %d ₫</string>
+    <string name="coupon_no_coupons">No coupons available</string>
+    <string name="coupon_apply">Apply</string>
+    <string name="coupon_discount">Discount</string>
+    <string name="coupon_invalid">Invalid coupon code</string>
+    <string name="coupon_expired_msg">This coupon has expired</string>
+    <string name="coupon_min_order_msg">Minimum order value not met</string>
+    <string name="admin_coupon_no_coupons">No coupons yet</string>
+    <string name="coupon_usage_limit">Used: %d/%d</string>
+    <string name="checkout_change">Change</string>
+    <string name="coupon_enter_code">Enter coupon code</string>
+    <string name="checkout_shipping_method">Shipping Method</string>
+    <string name="checkout_total_payment">Total Payment</string>
+    <string name="checkout_confirm_order">PLACE ORDER</string>
+    <string name="checkout_product_variant">Variant:</string>
+    <string name="checkout_expected_delivery">Est. delivery:</string>
+    <string name="checkout_final_total">Grand Total</string>
+    <string name="checkout_done">Done</string>
+    <string name="checkout_shipping_same_day">Same Day</string>
+    <string name="checkout_continue">CONTINUE</string>
+    <string name="checkout_summary_title">Payment Details</string>
+    <string name="checkout_total">Total</string>
+    <string name="checkout_district">District</string>
+    <string name="checkout_city">City</string>
+    <string name="checkout_save">Save</string>
+    <string name="checkout_cancel">Cancel</string>
+    <string name="checkout_order_success">Order Placed Successfully!</string>
+    <string name="checkout_order_success_msg">Your order has been placed and is being processed.</string>
+    <string name="checkout_order_error">Failed to place order. Please try again.</string>
+    <string name="checkout_empty_address">No address found. Please add a new address.</string>
+    <string name="coupon_see_more">See more (%d)</string>
+    <string name="coupon_selected">Selected</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_empty">No notifications yet</string>
+    <string name="notifications_mark_all_read">Mark all read</string>
+
+    <!-- Search P2.1 -->
+    <string name="search_recent">Tìm kiếm gần đây</string>
+    <string name="search_clear_all">Xóa tất cả</string>
+    <string name="search_trending">Xu hướng tìm kiếm</string>
+    <string name="search_filter">Bộ lọc</string>
+    <string name="search_sort_by">Sắp xếp</string>
+
+    <!-- Explore Screen -->
+    <string name="explore_search_placeholder">Search products...</string>
+    <string name="explore_categories_title">Featured Categories</string>
+    <string name="explore_trending_title">Trending Products</string>
+    <string name="explore_flash_sale_title">Flash Sale</string>
+    <string name="explore_flash_sale_ending">Ending in</string>
+    <string name="explore_see_all">See all</string>
+    <string name="explore_banner_summer_title">Summer Sale!</string>
+    <string name="explore_banner_summer_desc">Up to 50%% off this season</string>
+    <string name="explore_banner_new_title">New Arrivals</string>
+    <string name="explore_banner_new_desc">Latest fashion trends</string>
+    <string name="explore_banner_free_ship_title">Free Shipping</string>
+    <string name="explore_banner_free_ship_desc">No minimum order required</string>
+    <string name="explore_shop_now">Shop Now</string>
+    <!-- Admin: New strings for Dashboard/Orders/Categories/Reviews/Analytics/Settings -->
+    <string name="admin_monthly_revenue">Monthly Revenue</string>
+    <string name="admin_no_data">No data available</string>
+    <string name="admin_no_categories">No categories yet. Tap + to add.</string>
+    <string name="admin_products_lower">products</string>
+    <string name="admin_add_category">Add Category</string>
+    <string name="admin_edit_category">Edit Category</string>
+    <string name="admin_category_name">Category Name</string>
+    <string name="admin_save">Save</string>
+    <string name="admin_cancel">Cancel</string>
+    <string name="admin_btn_show">Show</string>
+    <string name="admin_btn_export_report">Export Report</string>
+    <string name="admin_settings_reset_confirm">This will delete all test data (dummy orders, reviews, and coupons). This action cannot be undone. Continue?</string>
+    <string name="str_status">Status</string>
+    <string name="str_shipping_address_label">Address</string>
+    <string name="str_date_label">Date</string>
+    <string name="str_total_label">Total</string>
+    <string name="admin_order_items">Items</string>
+
+    <!-- Admin Header -->
+    <string name="admin_header_view_all_notif">View All</string>
+    <string name="admin_header_no_notif">No new notifications</string>
+    <string name="admin_header_profile">Personal Profile</string>
+    <string name="admin_header_edit_info">Edit Info</string>
+    <string name="admin_header_sign_out">Sign Out</string>
+    <string name="admin_header_sign_out_confirm">Are you sure you want to sign out?</string>
+    <string name="admin_header_mark_read">Mark read</string>
+    <string name="admin_header_password_reset_sent">Password reset email sent. Check your inbox.</string>
+    <string name="admin_str_just_now">just now</string>
+    <string name="admin_str_minutes_ago">%d phút trước</string>
+    <string name="admin_str_hours_ago">%d giờ trước</string>
+    <string name="admin_str_days_ago">%d ngày trước</string>
+    <string name="admin_str_weeks_ago">%d tuần trước</string>
+
+</resources>
